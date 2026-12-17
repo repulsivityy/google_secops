@@ -47,9 +47,18 @@ Then add a matching entry in `detection-as-code/rule_config.yaml`:
 - **Upstream repos are cached outside Git** under `~/.cache/secops-hunting-pipeline/` (`0700`/`0600`) and treated strictly as untrusted data (no scripts are executed).
 - **No auto-push.** Automated runs commit locally to the rolling branch `auto/hunting-rules-sync`.
 
-## Upstream Licenses & Attribution
+## Upstream Sources & Attribution
 
-Every generated `.yaral` file preserves upstream author, repo, file path, commit SHA, rule ID, and license in its `meta:` block:
-- `ThreatDefence/agentic-attack-detections` — MIT License (ThreatDefence Pty Ltd and contributors)
-- `SigmaHQ/sigma` — Detection Rule License (DRL) 1.1 (SigmaHQ contributors)
-- `mguideit/CrowdStrike-CQL-Hunting-Leads` — MIT License (Muhammad Hassoub)
+All rules are fetched incrementally from the repositories configured in [`sources.yaml`](sources.yaml) (in dedupe precedence order). Every generated `.yaral` file preserves upstream author, repo, file path, commit SHA, rule ID, and license in its `meta:` block.
+
+| Precedence | Source ID | Upstream Repository | Paths & Scope | Format | Sync Mode | License & Attribution |
+| :---: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `threatdefence_agentic` | [ThreatDefence/agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections) | `frameworks/*/sigma/**`, `behaviors/sigma/**`, `general/sigma/**` (`critical` / `high`; excludes `generated/`, `correlations/`, `decoys/`) | Sigma | `backlog` | MIT — ThreatDefence Pty Ltd and contributors |
+| 2 | `sigmahq_emerging` | [SigmaHQ/sigma](https://github.com/SigmaHQ/sigma) | `rules-emerging-threats/2025/**`, `2026/**` (`critical` / `high`) | Sigma | `backlog` | [DRL 1.1](https://github.com/SigmaHQ/Detection-Rule-License) — SigmaHQ contributors |
+| 3 | `sigmahq_core` | [SigmaHQ/sigma](https://github.com/SigmaHQ/sigma) | `rules/**` (`critical` / `high`, `stable` / `test`) | Sigma | `delta_only` | [DRL 1.1](https://github.com/SigmaHQ/Detection-Rule-License) — SigmaHQ contributors |
+| 4 | `sigmahq_threat_hunting` | [SigmaHQ/sigma](https://github.com/SigmaHQ/sigma) | `rules-threat-hunting/**` (`critical` / `high` / `medium`) | Sigma | `delta_only` | [DRL 1.1](https://github.com/SigmaHQ/Detection-Rule-License) — SigmaHQ contributors |
+| 5 | `crowdstrike_cql` | [mguideit/CrowdStrike-CQL-Hunting-Leads](https://github.com/mguideit/CrowdStrike-CQL-Hunting-Leads) | `Leads/**/*.md` (excludes `LEAD_TEMPLATE.md`) | CQL Markdown | `backlog` | MIT — Muhammad Hassoub |
+
+- **Deduplication:** Sigma rules deduplicate across sources by lowercase UUID (`id:`) using the precedence above; all candidate rules are additionally reviewed against Google SecOps Curated Detections and existing custom rules before import (`gap` or `partial` only).
+- **Extensible:** Additional GitHub repositories or ad-hoc threat report URLs can be registered in [`sources.yaml`](sources.yaml) without modifying the scripts.
+
