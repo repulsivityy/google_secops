@@ -1,35 +1,35 @@
 {
   "version": 1,
-  "last_run": "2026-12-17T13:23:12Z",
+  "last_run": "2026-12-17T13:45:54Z",
   "catalog_last_synced": "2026-12-17T09:11:54Z",
   "sources": {
     "threatdefence_agentic": {
       "last_commit": "e442c326c34e39e79a8e9d7ac1d089be1b9694ac",
-      "last_synced": "2026-12-17T13:04:51Z",
+      "last_synced": "2026-12-17T13:29:50Z",
       "mode": "backlog",
       "seeded": false
     },
     "sigmahq_emerging": {
       "last_commit": "f4a212d3de9f708b25982eac20488578be00dc20",
-      "last_synced": "2026-12-17T13:04:51Z",
+      "last_synced": "2026-12-17T13:29:51Z",
       "mode": "backlog",
       "seeded": false
     },
     "sigmahq_core": {
       "last_commit": "f4a212d3de9f708b25982eac20488578be00dc20",
-      "last_synced": "2026-12-17T13:05:03Z",
+      "last_synced": "2026-12-17T13:30:05Z",
       "mode": "delta_only",
       "seeded": true
     },
     "sigmahq_threat_hunting": {
       "last_commit": "f4a212d3de9f708b25982eac20488578be00dc20",
-      "last_synced": "2026-12-17T13:05:04Z",
+      "last_synced": "2026-12-17T13:30:05Z",
       "mode": "delta_only",
       "seeded": true
     },
     "crowdstrike_cql": {
       "last_commit": "0615f50b045252788a9cec5ce7f4331392d2bbf5",
-      "last_synced": "2026-12-17T13:05:04Z",
+      "last_synced": "2026-12-17T13:30:05Z",
       "mode": "backlog",
       "seeded": false
     }
@@ -90,6 +90,86 @@
     "7c3a5b1d-9e2f-4a8c-b5d7-1e0f3c6a9b2d": {
       "source_id": "sigmahq_emerging",
       "key": "sigmahq_emerging::7c3a5b1d-9e2f-4a8c-b5d7-1e0f3c6a9b2d"
+    },
+    "b406fa4b-5031-59e7-b5da-3d7408594f21": {
+      "source_id": "threatdefence_agentic",
+      "key": "threatdefence_agentic::b406fa4b-5031-59e7-b5da-3d7408594f21"
+    },
+    "f181a426-daa5-50b4-9928-25087e51b8ba": {
+      "source_id": "threatdefence_agentic",
+      "key": "threatdefence_agentic::f181a426-daa5-50b4-9928-25087e51b8ba"
+    },
+    "7310d24c-036c-5a42-8cca-a94f21e26a69": {
+      "source_id": "threatdefence_agentic",
+      "key": "threatdefence_agentic::7310d24c-036c-5a42-8cca-a94f21e26a69"
+    },
+    "3677dece-25bf-5667-92bc-36b7951a6616": {
+      "source_id": "threatdefence_agentic",
+      "key": "threatdefence_agentic::3677dece-25bf-5667-92bc-36b7951a6616"
+    },
+    "bc2cfc66-dbe4-5251-b1db-ca53ba469dfa": {
+      "source_id": "threatdefence_agentic",
+      "key": "threatdefence_agentic::bc2cfc66-dbe4-5251-b1db-ca53ba469dfa"
+    },
+    "b080ca37-185c-5b9a-9f15-025bd2ae6b23": {
+      "source_id": "threatdefence_agentic",
+      "key": "threatdefence_agentic::b080ca37-185c-5b9a-9f15-025bd2ae6b23"
+    },
+    "ec205ebf-a98f-5e15-899e-76c11bda5a73": {
+      "source_id": "threatdefence_agentic",
+      "key": "threatdefence_agentic::ec205ebf-a98f-5e15-899e-76c11bda5a73"
+    },
+    "2454e7c4-6eef-53a7-a1db-ad4c8ed4152f": {
+      "source_id": "threatdefence_agentic",
+      "key": "threatdefence_agentic::2454e7c4-6eef-53a7-a1db-ad4c8ed4152f"
+    },
+    "ea96b8da-687c-502e-b65b-938836e55638": {
+      "source_id": "threatdefence_agentic",
+      "key": "threatdefence_agentic::ea96b8da-687c-502e-b65b-938836e55638"
+    },
+    "d5e48c3b-e7a2-595f-80f1-5fe5e2602d4f": {
+      "source_id": "threatdefence_agentic",
+      "key": "threatdefence_agentic::d5e48c3b-e7a2-595f-80f1-5fe5e2602d4f"
+    },
+    "f8a66a02-4a16-46e5-b7fd-a42c8a93d137": {
+      "source_id": "sigmahq_emerging",
+      "key": "sigmahq_emerging::f8a66a02-4a16-46e5-b7fd-a42c8a93d137"
+    },
+    "c4a1f389-2e6b-4d9a-8f0c-b73e5a12d947": {
+      "source_id": "sigmahq_emerging",
+      "key": "sigmahq_emerging::c4a1f389-2e6b-4d9a-8f0c-b73e5a12d947"
+    },
+    "8b7e2c54-1f93-4a6d-b8e0-3c9d7f25a168": {
+      "source_id": "sigmahq_emerging",
+      "key": "sigmahq_emerging::8b7e2c54-1f93-4a6d-b8e0-3c9d7f25a168"
+    },
+    "fa0bac5f-d170-4a91-9780-1ad71dc1f49e": {
+      "source_id": "sigmahq_emerging",
+      "key": "sigmahq_emerging::fa0bac5f-d170-4a91-9780-1ad71dc1f49e"
+    },
+    "a7c4e2f9-1b38-4d5c-9e72-3f4a5b6c7d8e": {
+      "source_id": "sigmahq_emerging",
+      "key": "sigmahq_emerging::a7c4e2f9-1b38-4d5c-9e72-3f4a5b6c7d8e"
+    },
+    "2ad78473-6978-40f5-b8f1-89c7e1c27a1a": {
+      "source_id": "sigmahq_emerging",
+      "key": "sigmahq_emerging::2ad78473-6978-40f5-b8f1-89c7e1c27a1a"
+    },
+    "b7cb840c-11f6-47f7-b3ef-5524739c9077": {
+      "source_id": "sigmahq_emerging",
+      "key": "sigmahq_emerging::b7cb840c-11f6-47f7-b3ef-5524739c9077"
+    },
+    "2db0458c-05c9-4069-a26f-77becd9c8c13": {
+      "source_id": "sigmahq_emerging",
+      "key": "sigmahq_emerging::2db0458c-05c9-4069-a26f-77becd9c8c13"
+    },
+    "cd6386fa-bb9a-4b67-b006-786b6ab5d2ba": {
+      "source_id": "sigmahq_emerging",
+      "key": "sigmahq_emerging::cd6386fa-bb9a-4b67-b006-786b6ab5d2ba"
+    },
+    "73e5d24f-493f-4092-bd2f-c72cabda40ee": {
+      "source_id": "sigmahq_emerging",
+      "key": "sigmahq_emerging::73e5d24f-493f-4092-bd2f-c72cabda40ee"
     }
   },
   "rules": {
@@ -413,6 +493,509 @@
       "dest_path": "endpoint/windows_notepad_plusplus_gup_suspicious_dns.yaral",
       "generated_sha256": "4c508e9f5e2ef4f4c70d37d03583e8cf550e1f5791ee2cc675d10ea5b57662b8",
       "reviewed_at": "2026-12-17T13:23:12Z"
+    },
+    "threatdefence_agentic::b406fa4b-5031-59e7-b5da-3d7408594f21": {
+      "source_id": "threatdefence_agentic",
+      "source_rule_id": "b406fa4b-5031-59e7-b5da-3d7408594f21",
+      "source_file": "frameworks/apex/sigma/process_creation/proc_creation_apex_agent_commands.yml",
+      "source_commit": "e442c326c34e39e79a8e9d7ac1d089be1b9694ac",
+      "upstream_sha256": "138a84625ae60a3e18213f1f70602368824f670f33d6f9ba6e28e06c2f1352ce",
+      "status": "imported",
+      "coverage_status": "gap",
+      "matched_rules": [],
+      "rationale": "No curated or custom SecOps rule detects Pensar Apex command-line markers (pensar-apex header injection, PensarBot/1.0, Apex callback listener base64 payload, or APEX_* helper/heredoc tokens); ttp_linux_command_shell_execution_with_output_boundary_markers only targets generic __out<hex>_{s,e}__ shell boundary delimiters.",
+      "rule_name": "apex_agent_command_markers",
+      "dest_path": "agentic-frameworks/apex_agent_command_markers.yaral",
+      "generated_sha256": "07e9c19bc60dec48ca16ed696d2ffe564e17ca48ec018d2078b8d7bd4919eb01",
+      "reviewed_at": "2026-12-17T13:45:51Z"
+    },
+    "threatdefence_agentic::f181a426-daa5-50b4-9928-25087e51b8ba": {
+      "source_id": "threatdefence_agentic",
+      "source_rule_id": "f181a426-daa5-50b4-9928-25087e51b8ba",
+      "source_file": "frameworks/apex/sigma/web/web_apex_user_agents.yml",
+      "source_commit": "e442c326c34e39e79a8e9d7ac1d089be1b9694ac",
+      "upstream_sha256": "10984b4d9a1ed516dd5cd8a2d3a6f239f55a7e791d60d79b0401258d7292214c",
+      "status": "imported",
+      "coverage_status": "gap",
+      "matched_rules": [],
+      "rationale": "No curated or custom SecOps rule detects Pensar Apex HTTP User-Agents (pensar-apex or PensarBot/1.0) in web server, proxy, or load balancer logs.",
+      "rule_name": "apex_web_user_agents",
+      "dest_path": "agentic-frameworks/apex_web_user_agents.yaral",
+      "generated_sha256": "3ee41b887a27c57edca87f1ee8c5cefa4e11f0daf8266111ce23134b7a98e12c",
+      "reviewed_at": "2026-12-17T13:45:51Z"
+    },
+    "threatdefence_agentic::7310d24c-036c-5a42-8cca-a94f21e26a69": {
+      "source_id": "threatdefence_agentic",
+      "source_rule_id": "7310d24c-036c-5a42-8cca-a94f21e26a69",
+      "source_file": "frameworks/ares/sigma/process_creation/proc_creation_lnx_ares_kerberos_helpers.yml",
+      "source_commit": "e442c326c34e39e79a8e9d7ac1d089be1b9694ac",
+      "upstream_sha256": "441c2eeb4b55039ae9598ff0a3435062d08f82c82e8458be5a3dca1a263f36cb",
+      "status": "imported",
+      "coverage_status": "partial",
+      "matched_rules": [
+        "m_hunting_credential_access_empyre_ccache_files_1"
+      ],
+      "rationale": "m_hunting_credential_access_empyre_ccache_files_1 only monitors FILE_* events matching /tmp/*.ccache and misses PROCESS_LAUNCH command lines invoking cross_realm_tgs.py --in-ccache or passing /tmp/ares-tickets/ to downstream tools like bloodyAD.",
+      "rule_name": "ares_linux_kerberos_ticket_helpers",
+      "dest_path": "agentic-frameworks/ares_linux_kerberos_ticket_helpers.yaral",
+      "generated_sha256": "f2a12257d5c180525ded9e6d9911d52fc4e3b8621c019939b692fdbb4e5102d2",
+      "reviewed_at": "2026-12-17T13:45:51Z"
+    },
+    "threatdefence_agentic::3677dece-25bf-5667-92bc-36b7951a6616": {
+      "source_id": "threatdefence_agentic",
+      "source_rule_id": "3677dece-25bf-5667-92bc-36b7951a6616",
+      "source_file": "frameworks/ares/sigma/process_creation/proc_creation_lnx_ares_machine_account.yml",
+      "source_commit": "e442c326c34e39e79a8e9d7ac1d089be1b9694ac",
+      "upstream_sha256": "1ed2c85e37d0944cd6359ddbba4c023e4c47debb83f20fcfed52b821487e6fb4",
+      "status": "imported",
+      "coverage_status": "gap",
+      "matched_rules": [],
+      "rationale": "Curated Impacket rules (ttp_local_account_creation_impacket_net_user, i_methodology_t1588_002_impacket_command_execution_indicators, m_hunting_impacket_1) only cover victim-side Windows cmd.exe/net user/wmiexec/smbexec artifacts and do not detect Linux attacker-side impacket-addcomputer or Ares's ARES-<8 hex> machine account convention.",
+      "rule_name": "ares_linux_impacket_addcomputer_machine_account",
+      "dest_path": "agentic-frameworks/ares_linux_impacket_addcomputer_machine_account.yaral",
+      "generated_sha256": "cac4fd3301f5c643e188b6b87c8a4789fe9ece4ff0f460c75a62f70db3ff1c29",
+      "reviewed_at": "2026-12-17T13:45:52Z"
+    },
+    "threatdefence_agentic::bc2cfc66-dbe4-5251-b1db-ca53ba469dfa": {
+      "source_id": "threatdefence_agentic",
+      "source_rule_id": "bc2cfc66-dbe4-5251-b1db-ca53ba469dfa",
+      "source_file": "frameworks/ares/sigma/process_creation/proc_creation_lnx_ares_shadow_credentials.yml",
+      "source_commit": "e442c326c34e39e79a8e9d7ac1d089be1b9694ac",
+      "upstream_sha256": "d0a9912ad34b209a41e844a7857698fd01b8a0e7e2f96dab6c4397c199d2f32d",
+      "status": "imported",
+      "coverage_status": "partial",
+      "matched_rules": [
+        "i_methodology_t1588_002_certipy_utility_commands"
+      ],
+      "rationale": "i_methodology_t1588_002_certipy_utility_commands only matches Certipy invocations (and currently fails compilation on tenant with >20 outcome variables), missing stage-1 pywhisker execution and Ares-specific Shadow Credentials markers (ares-shadow-cred passphrase and /ares_shadowcred_ PFX path).",
+      "rule_name": "ares_linux_shadow_credentials_artifacts",
+      "dest_path": "agentic-frameworks/ares_linux_shadow_credentials_artifacts.yaral",
+      "generated_sha256": "f107a297c6eeb478f4ae732caeda8ea28a9b3e7c69548c0736333aa01c239d9d",
+      "reviewed_at": "2026-12-17T13:45:52Z"
+    },
+    "threatdefence_agentic::b080ca37-185c-5b9a-9f15-025bd2ae6b23": {
+      "source_id": "threatdefence_agentic",
+      "source_rule_id": "b080ca37-185c-5b9a-9f15-025bd2ae6b23",
+      "source_file": "frameworks/ares/sigma/process_creation/proc_creation_win_ares_mssql_hive_dump.yml",
+      "source_commit": "e442c326c34e39e79a8e9d7ac1d089be1b9694ac",
+      "upstream_sha256": "b16941bde274762b1d1f8d34f8d0dc01a1b3b9311bab475984fb40a875bae329",
+      "status": "imported",
+      "coverage_status": "partial",
+      "matched_rules": [
+        "m_hunting_reg_save",
+        "m_hunting_xp_cmdshell_1",
+        "i_methodology_t1552_002_cmd_exporting_registry_hives",
+        "i_methodology_t1027_010_sql_server_launching_encoded_powershell"
+      ],
+      "rationale": "Existing curated rules have concrete blind spots: m_hunting_reg_save requires literal `.exe` (missing `reg save` without `.exe`), m_hunting_xp_cmdshell_1 requires a preceding 10m MSSQL Event 15457 toggle, and i_methodology_t1027_010_sql_server_launching_encoded_powershell fails to match flags placed between `powershell` and `-EncodedCommand` (plus both methodology rules currently fail tenant compilation with >20 outcome variables).",
+      "rule_name": "ares_windows_mssql_xp_cmdshell_hive_dump",
+      "dest_path": "agentic-frameworks/ares_windows_mssql_xp_cmdshell_hive_dump.yaral",
+      "generated_sha256": "62fe9a91b9b32c0b3afe9f4e7d4813ef619101b7b7fe26c8681af364e20cd82e",
+      "reviewed_at": "2026-12-17T13:45:52Z"
+    },
+    "threatdefence_agentic::ec205ebf-a98f-5e15-899e-76c11bda5a73": {
+      "source_id": "threatdefence_agentic",
+      "source_rule_id": "ec205ebf-a98f-5e15-899e-76c11bda5a73",
+      "source_file": "frameworks/aria-x/sigma/web/web_aria_x_user_agent.yml",
+      "source_commit": "e442c326c34e39e79a8e9d7ac1d089be1b9694ac",
+      "upstream_sha256": "a3bafd1f24d3456bd29136e94cf3c18fb25137838198b793f5b201f12c3f9544",
+      "status": "imported",
+      "coverage_status": "gap",
+      "matched_rules": [],
+      "rationale": "No curated or custom SecOps rule detects ARIA-X agentic security engine User-Agent headers (`ARIA-X/<version> (authorized security research)`) in web server or proxy logs.",
+      "rule_name": "aria_x_web_user_agent",
+      "dest_path": "agentic-frameworks/aria_x_web_user_agent.yaral",
+      "generated_sha256": "44f63016e2bae3946148d6720f2676cee886d617d197a9c9b4321d5ffa837781",
+      "reviewed_at": "2026-12-17T13:45:52Z"
+    },
+    "threatdefence_agentic::2454e7c4-6eef-53a7-a1db-ad4c8ed4152f": {
+      "source_id": "threatdefence_agentic",
+      "source_rule_id": "2454e7c4-6eef-53a7-a1db-ad4c8ed4152f",
+      "source_file": "frameworks/artemis/sigma/process_creation/proc_creation_artemis_codex_subagent.yml",
+      "source_commit": "e442c326c34e39e79a8e9d7ac1d089be1b9694ac",
+      "upstream_sha256": "c19efc218f5aa3e11b90fea07a86aa388664a31003f6df98e84fd28c4f760275",
+      "status": "imported",
+      "coverage_status": "gap",
+      "matched_rules": [],
+      "rationale": "No curated or custom SecOps rule detects ARTEMIS autonomous pentest sub-agent invocations using the ARTEMIS-forked Codex CLI flags (--wait-for-followup, --instance-id, --log-session-dir).",
+      "rule_name": "artemis_codex_subagent_execution",
+      "dest_path": "agentic-frameworks/artemis_codex_subagent_execution.yaral",
+      "generated_sha256": "17e4d13044e341fdb468ea16f7b50e9d93045d839289f3dd4b75a8363eeda25c",
+      "reviewed_at": "2026-12-17T13:45:52Z"
+    },
+    "threatdefence_agentic::ea96b8da-687c-502e-b65b-938836e55638": {
+      "source_id": "threatdefence_agentic",
+      "source_rule_id": "ea96b8da-687c-502e-b65b-938836e55638",
+      "source_file": "frameworks/artex/sigma/cloud/aws/aws_cloudtrail_artex_user_agent.yml",
+      "source_commit": "e442c326c34e39e79a8e9d7ac1d089be1b9694ac",
+      "upstream_sha256": "2cb05aa8ec98fe4e70efba2cb881bb3183cb2fa9d0df60d96401d439640a169d",
+      "status": "imported",
+      "coverage_status": "partial",
+      "matched_rules": [
+        "ttp_aws_offsec_user_agent_activity",
+        "ttp_network_artex_http_toolmarks_and_probes"
+      ],
+      "rationale": "ttp_aws_offsec_user_agent_activity does not include any ARTEX/ScopeWeaver/spa-api-recon User-Agents, and ttp_network_artex_http_toolmarks_and_probes only evaluates NETWORK_HTTP (not AWS_CLOUDTRAIL) and covers only 1 of the 19 ARTEX CloudTrail User-Agent prefixes (artex-enrich/).",
+      "rule_name": "aws_cloudtrail_artex_user_agent",
+      "dest_path": "agentic-frameworks/aws_cloudtrail_artex_user_agent.yaral",
+      "generated_sha256": "a8e79d1f35135a0688f5bef8d9604b0464a78b6eabc058e5e769933d217cf3ec",
+      "reviewed_at": "2026-12-17T13:45:52Z"
+    },
+    "threatdefence_agentic::d5e48c3b-e7a2-595f-80f1-5fe5e2602d4f": {
+      "source_id": "threatdefence_agentic",
+      "source_rule_id": "d5e48c3b-e7a2-595f-80f1-5fe5e2602d4f",
+      "source_file": "frameworks/artex/sigma/cloud/aws/aws_cognito_signup_artex_artifacts.yml",
+      "source_commit": "e442c326c34e39e79a8e9d7ac1d089be1b9694ac",
+      "upstream_sha256": "fe4c009290f5fd3e7ea78de8f42acffcf2c6bf154185589fe48d786bc610f4b0",
+      "status": "imported",
+      "coverage_status": "gap",
+      "matched_rules": [],
+      "rationale": "No curated or custom SecOps rule detects AWS Cognito SignUp abuse with ARTEX custom:isAdmin or artex- artifacts; ttp_aws_cognito_enumeration only tracks multi-region read-only List/Describe/Get enumeration.",
+      "rule_name": "aws_cognito_signup_artex_artifacts",
+      "dest_path": "agentic-frameworks/aws_cognito_signup_artex_artifacts.yaral",
+      "generated_sha256": "9c50a888e5c585c3c019cc2f2500dca618906a8a8a951b7ccf5316035ab5e490",
+      "reviewed_at": "2026-12-17T13:45:52Z"
+    },
+    "sigmahq_emerging::f8a66a02-4a16-46e5-b7fd-a42c8a93d137": {
+      "source_id": "sigmahq_emerging",
+      "source_rule_id": "f8a66a02-4a16-46e5-b7fd-a42c8a93d137",
+      "source_file": "rules-emerging-threats/2026/Exploits/CVE-2026-41089/win_application_error_exploit_cve_2026_41089_lsass_netlogon_crash.yml",
+      "source_commit": "f4a212d3de9f708b25982eac20488578be00dc20",
+      "upstream_sha256": "2c25f45369b14cb5d5c3c32f8d34fe8daee03b8297c75239a42f2639687b06fc",
+      "status": "staged",
+      "coverage_status": "gap",
+      "matched_rules": [],
+      "rationale": "No curated or custom SecOps rule detects CVE-2026-41089 LSASS/netlogon.dll stack buffer overflow crashes, but staged due to a default WINEVTLOG CBN parser gap on Application Error Event 1000 fields.",
+      "rule_name": "windows_cve_2026_41089_lsass_netlogon_crash",
+      "dest_path": "_staging/unconvertible/windows_cve_2026_41089_lsass_netlogon_crash.yaral",
+      "generated_sha256": "b62da220deb8ccc0c4fa99dac6c79e29a2a4517598ea117d4c8530bcb3246520",
+      "reviewed_at": "2026-12-17T13:45:52Z"
+    },
+    "sigmahq_emerging::c4a1f389-2e6b-4d9a-8f0c-b73e5a12d947": {
+      "source_id": "sigmahq_emerging",
+      "source_rule_id": "c4a1f389-2e6b-4d9a-8f0c-b73e5a12d947",
+      "source_file": "rules-emerging-threats/2026/Exploits/CVE-2026-54121/win_security_adcs_certighost_cdc_chase_request.yml",
+      "source_commit": "f4a212d3de9f708b25982eac20488578be00dc20",
+      "upstream_sha256": "c7057e8aaa2aa567add9dfc888de6ec0472b183e5a659c45a1efe38328954e25",
+      "status": "imported",
+      "coverage_status": "gap",
+      "matched_rules": [],
+      "rationale": "No curated or custom SecOps rule detects ADCS Security Event 4886 certificate requests with the cdc: attribute used in CVE-2026-54121 (Certighost); ttp_windows_adcs_ces_web_config_modification only monitors CES web.config file writes.",
+      "rule_name": "windows_adcs_certighost_cdc_chase_request",
+      "dest_path": "identity/windows_adcs_certighost_cdc_chase_request.yaral",
+      "generated_sha256": "0eb3f055eaccf279d1da6276fa7ef955919841393ef5d4811be9a1a996e16995",
+      "reviewed_at": "2026-12-17T13:45:52Z"
+    },
+    "sigmahq_emerging::8b7e2c54-1f93-4a6d-b8e0-3c9d7f25a168": {
+      "source_id": "sigmahq_emerging",
+      "source_rule_id": "8b7e2c54-1f93-4a6d-b8e0-3c9d7f25a168",
+      "source_file": "rules-emerging-threats/2026/Exploits/CVE-2026-54121/win_security_adcs_certighost_cert_issued_via_chase.yml",
+      "source_commit": "f4a212d3de9f708b25982eac20488578be00dc20",
+      "upstream_sha256": "2b1a099961a8e418f9ecfeef2881493b4e7fa5f5f94fdbcdb672025e4b398eb4",
+      "status": "imported",
+      "coverage_status": "gap",
+      "matched_rules": [],
+      "rationale": "No curated or custom SecOps rule detects ADCS Security Event 4887 certificate issuance with cdc: or rmd: attributes confirming CVE-2026-54121 (Certighost) chase exploitation.",
+      "rule_name": "windows_adcs_certighost_cert_issued_via_chase",
+      "dest_path": "identity/windows_adcs_certighost_cert_issued_via_chase.yaral",
+      "generated_sha256": "4efae0095f9e85b4c00a233e4146c5ef73306953afbcbc3b5fbbd06539dea543",
+      "reviewed_at": "2026-12-17T13:45:53Z"
+    },
+    "sigmahq_emerging::fa0bac5f-d170-4a91-9780-1ad71dc1f49e": {
+      "source_id": "sigmahq_emerging",
+      "source_rule_id": "fa0bac5f-d170-4a91-9780-1ad71dc1f49e",
+      "source_file": "rules-emerging-threats/2026/Exploits/CVE-2026-54121/win_security_adcs_certighost_ghost_machine_account_creation.yml",
+      "source_commit": "f4a212d3de9f708b25982eac20488578be00dc20",
+      "upstream_sha256": "9fccbbacbdd3eaf884852a5019a8452b64b757b1ce8e260b82343d5fdcbd5390",
+      "status": "imported",
+      "coverage_status": "gap",
+      "matched_rules": [],
+      "rationale": "No curated or custom SecOps rule detects Windows Security Event 4741 computer account creation matching the GHOST*$ naming convention of CVE-2026-54121 (Certighost) PoC tooling.",
+      "rule_name": "windows_adcs_certighost_ghost_machine_account",
+      "dest_path": "identity/windows_adcs_certighost_ghost_machine_account.yaral",
+      "generated_sha256": "6b80ccb64fb17b4341d530a24f40b864146d42f7aaaa3fcec731973ad305455c",
+      "reviewed_at": "2026-12-17T13:45:53Z"
+    },
+    "sigmahq_emerging::a7c4e2f9-1b38-4d5c-9e72-3f4a5b6c7d8e": {
+      "source_id": "sigmahq_emerging",
+      "source_rule_id": "a7c4e2f9-1b38-4d5c-9e72-3f4a5b6c7d8e",
+      "source_file": "rules-emerging-threats/2026/Exploits/CVE-2026-63030/web_exploit_cve_2026_63030_wp2shell_tool_useragent.yml",
+      "source_commit": "f4a212d3de9f708b25982eac20488578be00dc20",
+      "upstream_sha256": "2bed4c6cc2dc26d471d2508c2d419f8f98f097d2c7c5e505bd48be5b24236e31",
+      "status": "imported",
+      "coverage_status": "partial",
+      "matched_rules": [
+        "wordpress_wp2shell_plugin_access",
+        "ttp_wordpress_suspicious_network_requests_to_admin_endpoints"
+      ],
+      "rationale": "Distinct coverage: existing local rule wordpress_wp2shell_plugin_access only matches post-exploitation webshell URLs (/wp-content/plugins/wp2shell_*) on NETWORK_HTTP, and curated ttp_wordpress_suspicious_network_requests_to_admin_endpoints only checks two admin URIs (and currently fails tenant compilation with >20 outcome variables); neither inspects the hardcoded `wp2shell` User-Agent used across all exploitation phases.",
+      "rule_name": "wordpress_cve_2026_63030_wp2shell_user_agent",
+      "dest_path": "web/wordpress_cve_2026_63030_wp2shell_user_agent.yaral",
+      "generated_sha256": "83229e67d400a956fe4b5c9ae5b53ae206383734195242eca9dfcf458762b722",
+      "reviewed_at": "2026-12-17T13:45:53Z"
+    },
+    "sigmahq_emerging::2ad78473-6978-40f5-b8f1-89c7e1c27a1a": {
+      "source_id": "sigmahq_emerging",
+      "source_rule_id": "2ad78473-6978-40f5-b8f1-89c7e1c27a1a",
+      "source_file": "rules-emerging-threats/2026/Exploits/RedSun/proc_creation_win_redsun_conhost_via_tiering_engine.yml",
+      "source_commit": "f4a212d3de9f708b25982eac20488578be00dc20",
+      "upstream_sha256": "65d4e3246dd609ce9979605c646af530bcf6f7b5e5e88a692349b3c376a95b7a",
+      "status": "imported",
+      "coverage_status": "gap",
+      "matched_rules": [],
+      "rationale": "No curated or local rule detects the RedSun post-exploitation process chain (TieringEngineService.exe spawning argument-less SYSTEM conhost.exe or three-level TieringEngineService.exe -> conhost.exe -> shell); the existing local RedSun rule only covers Temp file staging.",
+      "rule_name": "windows_redsun_tieringengine_conhost_shell",
+      "dest_path": "endpoint/windows_redsun_tieringengine_conhost_shell.yaral",
+      "generated_sha256": "098395cd5701e89080f70cca95f34ace3929c0713c0714cf557e4c2aa332d6aa",
+      "reviewed_at": "2026-12-17T13:45:53Z"
+    },
+    "sigmahq_emerging::b7cb840c-11f6-47f7-b3ef-5524739c9077": {
+      "source_id": "sigmahq_emerging",
+      "source_rule_id": "b7cb840c-11f6-47f7-b3ef-5524739c9077",
+      "source_file": "rules-emerging-threats/2026/Malware/Axios-NPM-Compromise/file_event_lnx_axios_npm_compromise_indicators.yml",
+      "source_commit": "f4a212d3de9f708b25982eac20488578be00dc20",
+      "upstream_sha256": "80034dd4b4bfedb041efa3050c4e35d9e43dbe3858e00650662f12abeff2e724",
+      "status": "imported",
+      "coverage_status": "gap",
+      "matched_rules": [],
+      "rationale": "No Google SecOps curated or custom rule covers the March 2026 Axios / plain-crypto-js NPM supply chain compromise Linux RAT drop (/tmp/ld.py written by curl).",
+      "rule_name": "linux_axios_npm_compromise_file_creation",
+      "dest_path": "endpoint/linux_axios_npm_compromise_file_creation.yaral",
+      "generated_sha256": "7e0bb327d6ba1439c3fa19d605f800d54c4b36905f9fb908bbfdb30fe4966ff4",
+      "reviewed_at": "2026-12-17T13:45:53Z"
+    },
+    "sigmahq_emerging::2db0458c-05c9-4069-a26f-77becd9c8c13": {
+      "source_id": "sigmahq_emerging",
+      "source_rule_id": "2db0458c-05c9-4069-a26f-77becd9c8c13",
+      "source_file": "rules-emerging-threats/2026/Malware/Axios-NPM-Compromise/file_event_macos_axios_npm_compromise_indicators.yml",
+      "source_commit": "f4a212d3de9f708b25982eac20488578be00dc20",
+      "upstream_sha256": "1c3b21ba07f6fd3733a0d740b0b3adb094be985e0951ae6799b4e52fd6d690ea",
+      "status": "imported",
+      "coverage_status": "gap",
+      "matched_rules": [],
+      "rationale": "No Google SecOps curated or custom rule detects the macOS Axios NPM supply chain compromise artifacts (/Library/Caches/com.apple.act.mond via curl or /tmp/6202033 via node).",
+      "rule_name": "macos_axios_npm_compromise_file_creation",
+      "dest_path": "endpoint/macos_axios_npm_compromise_file_creation.yaral",
+      "generated_sha256": "284e8b10556a24f40a9651943af38b9a577f4fbab51dc3b9197c5c74c39a0e40",
+      "reviewed_at": "2026-12-17T13:45:53Z"
+    },
+    "sigmahq_emerging::cd6386fa-bb9a-4b67-b006-786b6ab5d2ba": {
+      "source_id": "sigmahq_emerging",
+      "source_rule_id": "cd6386fa-bb9a-4b67-b006-786b6ab5d2ba",
+      "source_file": "rules-emerging-threats/2026/Malware/Axios-NPM-Compromise/file_event_win_axios_npm_compromise_indicators.yml",
+      "source_commit": "f4a212d3de9f708b25982eac20488578be00dc20",
+      "upstream_sha256": "d46f6a3600c66b69468d8bfba63b54653800a80fb4eef44e3b890ea7ee6cc9b0",
+      "status": "imported",
+      "coverage_status": "gap",
+      "matched_rules": [],
+      "rationale": "No Google SecOps curated or custom rule covers the Windows Axios NPM compromise dropped files (ProgramData wt.exe/system.bat or user Temp 6202033.vbs/.ps1 created by node.exe or powershell.exe).",
+      "rule_name": "windows_axios_npm_compromise_file_creation",
+      "dest_path": "endpoint/windows_axios_npm_compromise_file_creation.yaral",
+      "generated_sha256": "dfd232edcb453e97e43adc82fa8abb64fd39985ea97018656fb029fad735ee55",
+      "reviewed_at": "2026-12-17T13:45:53Z"
+    },
+    "sigmahq_emerging::73e5d24f-493f-4092-bd2f-c72cabda40ee": {
+      "source_id": "sigmahq_emerging",
+      "source_rule_id": "73e5d24f-493f-4092-bd2f-c72cabda40ee",
+      "source_file": "rules-emerging-threats/2026/Malware/Axios-NPM-Compromise/net_dns_axios_npm_compromise_indicator.yml",
+      "source_commit": "f4a212d3de9f708b25982eac20488578be00dc20",
+      "upstream_sha256": "46176c5fb67787677e97e4160d5ac6e429d8178dc04e659c3133aa81571cbd71",
+      "status": "imported",
+      "coverage_status": "gap",
+      "matched_rules": [],
+      "rationale": "No Google SecOps curated or custom rule monitors DNS queries for the Axios / plain-crypto-js NPM compromise C2 domains (sfrclak.com, calltan.com, callnrwise.com).",
+      "rule_name": "network_axios_npm_compromise_c2_dns_query",
+      "dest_path": "network/network_axios_npm_compromise_c2_dns_query.yaral",
+      "generated_sha256": "4123c9c8886ae574be66539d2b3584fceb05e817f1fe7e897d3c0ef8f679fbb0",
+      "reviewed_at": "2026-12-17T13:45:53Z"
+    },
+    "crowdstrike_cql::cql:Leads/Command and Control/Velociraptor-and-Tunneling-Tools-on-Servers.md": {
+      "source_id": "crowdstrike_cql",
+      "source_rule_id": "cql:Leads/Command and Control/Velociraptor-and-Tunneling-Tools-on-Servers.md",
+      "source_file": "Leads/Command and Control/Velociraptor-and-Tunneling-Tools-on-Servers.md",
+      "source_commit": "0615f50b045252788a9cec5ce7f4331392d2bbf5",
+      "upstream_sha256": "0ab900b71cc5db34daaf402e7ac6565b6465cdf32d992855fd62f330d1484561",
+      "status": "imported",
+      "coverage_status": "partial",
+      "matched_rules": [
+        "i_methodology_t1572_cloudflare_tunnel_creation",
+        "ttp_windows_vscode_remote_tunnel_abuse",
+        "i_methodology_t1219_001_vscode_tunnel_with_redirect",
+        "ttp_windows_velociraptor_launches_shell_process",
+        "ttp_windows_velociraptor_service_install"
+      ],
+      "rationale": "Curated detections require extra flags or follow-on actions (Velociraptor spawning a shell or service install with client.config.yaml, VS Code --accept-server-license-terms or output redirect, cloudflared tunnel create/run) and miss standalone velociraptor.exe, bare code.exe/code-insiders.exe tunnel, and general cloudflared.exe execution.",
+      "rule_name": "windows_velociraptor_cloudflared_vscode_tunnel_exec",
+      "dest_path": "endpoint/windows_velociraptor_cloudflared_vscode_tunnel_exec.yaral",
+      "generated_sha256": "26e319cb7554760c1455c57240a8b78c69c06863bcb600e2b7e57d7edaeb7ec3",
+      "reviewed_at": "2026-12-17T13:45:53Z"
+    },
+    "crowdstrike_cql::cql:Leads/Credential Access/Credential-dumping-Tool-Command-Lines.md": {
+      "source_id": "crowdstrike_cql",
+      "source_rule_id": "cql:Leads/Credential Access/Credential-dumping-Tool-Command-Lines.md",
+      "source_file": "Leads/Credential Access/Credential-dumping-Tool-Command-Lines.md",
+      "source_commit": "0615f50b045252788a9cec5ce7f4331392d2bbf5",
+      "upstream_sha256": "d682a314758aaeb22ba9ce271ca1ff640f438d1dc6d5de9858e5a75c7f7834af",
+      "status": "imported",
+      "coverage_status": "partial",
+      "matched_rules": [
+        "m_hunting_mimikatz_args",
+        "i_methodology_t1003_cmd_sekurlsa_cmdline_credtheft",
+        "i_methodology_t1003_001_procdump_dumping_lsass"
+      ],
+      "rationale": "Curated Mimikatz rules are case-sensitive or restricted to cmd.exe parent and omit lsadump:: and standalone privilege::debug, while curated ProcDump coverage requires '-ma ' and misses other procdump(64) flags targeting lsass.",
+      "rule_name": "windows_credential_dumping_tool_command_lines",
+      "dest_path": "endpoint/windows_credential_dumping_tool_command_lines.yaral",
+      "generated_sha256": "feb3b1955e49eba0dc375e96c45228bf29980b594c2a7fe44df89ed348673c0d",
+      "reviewed_at": "2026-12-17T13:45:54Z"
+    },
+    "crowdstrike_cql::cql:Leads/Credential Access/LSASS-Memory-Dump-via-Rundll32-comsvcs.dll.md": {
+      "source_id": "crowdstrike_cql",
+      "source_rule_id": "cql:Leads/Credential Access/LSASS-Memory-Dump-via-Rundll32-comsvcs.dll.md",
+      "source_file": "Leads/Credential Access/LSASS-Memory-Dump-via-Rundll32-comsvcs.dll.md",
+      "source_commit": "0615f50b045252788a9cec5ce7f4331392d2bbf5",
+      "upstream_sha256": "bf29d789daa76c2d7a823d434914797408512606ac383bdc56909b5f9e7cd316",
+      "status": "skipped_covered",
+      "coverage_status": "covered",
+      "matched_rules": [
+        "ttp_windows_rundll32_exe_comsvcs_dll_process_minidump",
+        "i_methodology_t1003_001_comsvcs_minidumpw_by_ordinal_number",
+        "ttp_lol_comsvcs_minidump"
+      ],
+      "rationale": "Already covered at higher precision by three Google SecOps Curated Detections spanning comsvcs.dll MiniDump by export name and by ordinal (#24 / #+000024 / #^24) across both parent and target command lines, including benign GUID crash-dump exclusions.",
+      "rule_name": null,
+      "dest_path": null,
+      "generated_sha256": null,
+      "reviewed_at": "2026-12-17T13:45:54Z"
+    },
+    "crowdstrike_cql::cql:Leads/Credential Access/Possible-DCSync-Attack.md": {
+      "source_id": "crowdstrike_cql",
+      "source_rule_id": "cql:Leads/Credential Access/Possible-DCSync-Attack.md",
+      "source_file": "Leads/Credential Access/Possible-DCSync-Attack.md",
+      "source_commit": "0615f50b045252788a9cec5ce7f4331392d2bbf5",
+      "upstream_sha256": "4b0ce6c3104fef0cc86eb30a653450ff79373870817f837cbe917cc61be7bfee",
+      "status": "skipped_covered",
+      "coverage_status": "covered",
+      "matched_rules": [
+        "ttp_windows_ds_replication_get_changes_by_standard_user_account"
+      ],
+      "rationale": "Core Active Directory DCSync detection (T1003.006) is already covered vendor-neutrally by curated rule ttp_windows_ds_replication_get_changes_by_standard_user_account on Windows Security Event ID 4662 (AccessMask 0x100 + all three DS-Replication GUIDs) with machine and sync-account exclusions.",
+      "rule_name": null,
+      "dest_path": null,
+      "generated_sha256": null,
+      "reviewed_at": "2026-12-17T13:45:54Z"
+    },
+    "crowdstrike_cql::cql:Leads/Credential Access/Process-Memory-Dumping-via-System-Utilities.md": {
+      "source_id": "crowdstrike_cql",
+      "source_rule_id": "cql:Leads/Credential Access/Process-Memory-Dumping-via-System-Utilities.md",
+      "source_file": "Leads/Credential Access/Process-Memory-Dumping-via-System-Utilities.md",
+      "source_commit": "0615f50b045252788a9cec5ce7f4331392d2bbf5",
+      "upstream_sha256": "b9e913471a975c3b988e91e538c3e7e1c2c60e15aef036befb0f3fc5f1cdda85",
+      "status": "imported",
+      "coverage_status": "partial",
+      "matched_rules": [
+        "i_methodology_t1003_001_lsass_dmp_file_creation"
+      ],
+      "rationale": "Curated rule i_methodology_t1003_001_lsass_dmp_file_creation only matches lsass*.dmp filenames and misses arbitrary-named memory dumps written by Process Explorer, System Informer, or Task Manager targeting other credential-bearing processes.",
+      "rule_name": "windows_process_memory_dump_via_system_utilities",
+      "dest_path": "endpoint/windows_process_memory_dump_via_system_utilities.yaral",
+      "generated_sha256": "03f84724d4886011c3afe4759f8f56711f87670e58fa055392f43da7825f960d",
+      "reviewed_at": "2026-12-17T13:45:54Z"
+    },
+    "crowdstrike_cql::cql:Leads/Credential Access/SAM-SYSTEM-or-SECURITY-Hive-Saved-to-Disk.md": {
+      "source_id": "crowdstrike_cql",
+      "source_rule_id": "cql:Leads/Credential Access/SAM-SYSTEM-or-SECURITY-Hive-Saved-to-Disk.md",
+      "source_file": "Leads/Credential Access/SAM-SYSTEM-or-SECURITY-Hive-Saved-to-Disk.md",
+      "source_commit": "0615f50b045252788a9cec5ce7f4331392d2bbf5",
+      "upstream_sha256": "00798f43a06a6d51b092c3f4dec429885f8de169d47f34f70e33b03b425a3186",
+      "status": "skipped_covered",
+      "coverage_status": "covered",
+      "matched_rules": [
+        "i_methodology_t1552_002_cmd_exporting_registry_hives",
+        "m_hunting_reg_save",
+        "ttp_windows_remote_shell_reg_save_credential_hives"
+      ],
+      "rationale": "Already covered by three Google SecOps Curated Detections covering reg save and reg.exe save of HKLM/HKEY_LOCAL_MACHINE SAM, SYSTEM, and SECURITY hives (including remote-shell execution and Rapid7/TWINSEC FP exclusions).",
+      "rule_name": null,
+      "dest_path": null,
+      "generated_sha256": null,
+      "reviewed_at": "2026-12-17T13:45:54Z"
+    },
+    "crowdstrike_cql::cql:Leads/Credential Access/SMB-Password-Guessing-from-One-Source.md": {
+      "source_id": "crowdstrike_cql",
+      "source_rule_id": "cql:Leads/Credential Access/SMB-Password-Guessing-from-One-Source.md",
+      "source_file": "Leads/Credential Access/SMB-Password-Guessing-from-One-Source.md",
+      "source_commit": "0615f50b045252788a9cec5ce7f4331392d2bbf5",
+      "upstream_sha256": "8e8ebc58d0bde7e56fb7890dd14483ad642a6734e60d9a3006ad3e762499c552",
+      "status": "imported",
+      "coverage_status": "partial",
+      "matched_rules": [
+        "i_methodology_t1110_potential_internal_brute_force_pw_attack",
+        "ueba_excessive_logins_failed_by_device_ip"
+      ],
+      "rationale": "Curated rule i_methodology_t1110_potential_internal_brute_force_pw_attack requires populated target.user.email_addresses (dropping non-UPN/unenriched SAMAccountName SMB sprays) and uses a 10m window, while UEBA requires a 9-day low-variance baseline; this rule catches 10+ distinct users over 1h directly on Logon Type 3 failures.",
+      "rule_name": "windows_smb_network_logon_password_guessing",
+      "dest_path": "identity/windows_smb_network_logon_password_guessing.yaral",
+      "generated_sha256": "9720324356bb2a048aa2777d1ca79933cede189472551153a67de976c974ca02",
+      "reviewed_at": "2026-12-17T13:45:54Z"
+    },
+    "crowdstrike_cql::cql:Leads/Credential Access/Suspicious-Credential-File-Search.md": {
+      "source_id": "crowdstrike_cql",
+      "source_rule_id": "cql:Leads/Credential Access/Suspicious-Credential-File-Search.md",
+      "source_file": "Leads/Credential Access/Suspicious-Credential-File-Search.md",
+      "source_commit": "0615f50b045252788a9cec5ce7f4331392d2bbf5",
+      "upstream_sha256": "ed34da50160d87db1fb51a27fdc459dd12f1493a65cedbdfb49748257296c1eb",
+      "status": "imported",
+      "coverage_status": "partial",
+      "matched_rules": [
+        "i_methodology_t1552_006_credential_search_in_sysvol_directory",
+        "ttp_windows_wsmprovhost_recon_and_credential_search"
+      ],
+      "rationale": "Curated credential-search rules are scoped narrowly to DC SYSVOL policies or WinRM (wsmprovhost.exe) findstr /c: invocations, missing general host/file-share recursive searches via findstr /si pass or PowerShell Get-ChildItem/ls -Recurse.",
+      "rule_name": "windows_suspicious_credential_file_search",
+      "dest_path": "endpoint/windows_suspicious_credential_file_search.yaral",
+      "generated_sha256": "4495441b5fb3388bcded4ab9cd69acba9d8162cef0743fa936dca7fbcc33d713",
+      "reviewed_at": "2026-12-17T13:45:54Z"
+    },
+    "crowdstrike_cql::cql:Leads/Defense Evasion/Bitsadmin.exe---Process-Lineage.md": {
+      "source_id": "crowdstrike_cql",
+      "source_rule_id": "cql:Leads/Defense Evasion/Bitsadmin.exe---Process-Lineage.md",
+      "source_file": "Leads/Defense Evasion/Bitsadmin.exe---Process-Lineage.md",
+      "source_commit": "0615f50b045252788a9cec5ce7f4331392d2bbf5",
+      "upstream_sha256": "5e3fc2c342c36265783d370c259afec8ba022f096f232bc3b33f906d11d6bea8",
+      "status": "imported",
+      "coverage_status": "partial",
+      "matched_rules": [
+        "ttp_bitsadmin__transfer",
+        "i_methodology_t1197_bitsadmin_localhost_persistence",
+        "i_methodology_t1197_bitsadmin_exe_transfer",
+        "i_methodology_t1197_uncommon_process_launching_bitsadmin_transfer",
+        "ttp_windows_bitsadmin_uncommon_job_creation_arguments"
+      ],
+      "rationale": "While bitsadmin /transfer is already well covered by ttp_bitsadmin__transfer (with benign exclusions), curated /addfile coverage is limited to localhost persistence; this rule cleanly scopes the delta to /addfile, /addfileset, and /addfilewithranges without duplicating /transfer alerts.",
+      "rule_name": "windows_bitsadmin_addfile_job_download",
+      "dest_path": "lolbins/windows_bitsadmin_addfile_job_download.yaral",
+      "generated_sha256": "ed2f83adac9dfdacb07a25ffacef6b3d8ab45e9281546449bd1522aa3269edbd",
+      "reviewed_at": "2026-12-17T13:45:54Z"
+    },
+    "crowdstrike_cql::cql:Leads/Defense Evasion/Bitsadmin.exe-BITSJobCreated.md": {
+      "source_id": "crowdstrike_cql",
+      "source_rule_id": "cql:Leads/Defense Evasion/Bitsadmin.exe-BITSJobCreated.md",
+      "source_file": "Leads/Defense Evasion/Bitsadmin.exe-BITSJobCreated.md",
+      "source_commit": "0615f50b045252788a9cec5ce7f4331392d2bbf5",
+      "upstream_sha256": "bee8ae1a7d9258bb22cd94fdf78e6262c0b8ec6f9eb78e96bbc790cc04db4d80",
+      "status": "staged",
+      "coverage_status": "partial",
+      "matched_rules": [
+        "ttp_bitsadmin__transfer",
+        "i_methodology_t1197_suspicious_bitstransfer_usage",
+        "ttp_windows_bitsadmin_uncommon_job_creation_arguments"
+      ],
+      "rationale": "Staged because the upstream CQL relies on CrowdStrike-proprietary BITSJobCreated telemetry joined via unbounded defineTable() lookup and requires heavy tenant-specific updater exclusions, while default WINEVTLOG Microsoft-Windows-Bits-Client CBN does not normalize equivalent client PID and target file fields.",
+      "rule_name": "windows_cs_edr_bits_job_created_process_join",
+      "dest_path": "_staging/unconvertible/windows_cs_edr_bits_job_created_process_join.yaral",
+      "generated_sha256": "c8844a5c1bfe11c19e0b46d5b576dc9b68a5c436f536b7e5a1397b2058b84b9f",
+      "reviewed_at": "2026-12-17T13:45:54Z"
     }
   }
 }

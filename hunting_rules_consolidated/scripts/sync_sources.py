@@ -737,7 +737,7 @@ def cmd_sync(args: argparse.Namespace) -> int:
     candidates.sort(key=lambda c: c["_sort"])
     src_cap = int(src.get("max_review_per_run", src.get("max_new_per_run", 5)))
     if per_source_max is not None:
-      src_cap = min(src_cap, per_source_max)
+      src_cap = per_source_max
     remaining_global = max(0, global_max_review - len(selected_items))
     take = min(src_cap, remaining_global, len(candidates))
 

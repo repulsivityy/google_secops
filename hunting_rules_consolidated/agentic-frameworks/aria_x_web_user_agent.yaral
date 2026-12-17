@@ -1,0 +1,44 @@
+rule aria_x_web_user_agent {
+  meta:
+    author = "ThreatDefence"
+    description = "Detects web server and proxy HTTP requests carrying the default ARIA-X agentic security engine User-Agent string (ARIA-X/<version> (authorized security research))."
+    severity = "High"
+    category = "agentic-frameworks"
+    tactic = "TA0001, TA0043"
+    technique = "T1190, T1595.002"
+    log_source = "Web Server / Proxy / Load Balancer HTTP"
+    source_format = "sigma"
+    source_repo = "ThreatDefence/agentic-attack-detections"
+    source_file = "frameworks/aria-x/sigma/web/web_aria_x_user_agent.yml"
+    source_commit = "e442c326c34e"
+    source_rule_id = "ec205ebf-a98f-5e15-899e-76c11bda5a73"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    // Accept all HTTP-carrying UDM event types across proxy, Apache, and GCP Load Balancing parsers
+    (
+      $e.metadata.event_type = "NETWORK_HTTP" or
+      $e.metadata.event_type = "NETWORK_CONNECTION" or
+      $e.metadata.event_type = "STATUS_UPDATE" or
+      $e.metadata.event_type = "STATUS_UNCATEGORIZED"
+    )
+    $e.network.application_protocol = "HTTP"
+    re.regex($e.network.http.user_agent, `^ARIA-X/`) nocase
+    // Handle standard spaces and IIS plus-encoded spaces in User-Agent logs
+    $e.network.http.user_agent = /\(authorized(?: security |\+security\+)research\)/ nocase
+
+  outcome:
+    $risk_score = 75
+    $principal_ips = array_distinct($e.principal.ip)
+    $target_hostname = $e.target.hostname
+    $target_url = $e.target.url
+    $http_method = $e.network.http.method
+    $http_user_agent = $e.network.http.user_agent
+
+  condition:
+    $e
+}

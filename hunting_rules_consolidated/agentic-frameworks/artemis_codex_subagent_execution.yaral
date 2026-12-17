@@ -1,0 +1,41 @@
+rule artemis_codex_subagent_execution {
+  meta:
+    author = "ThreatDefence"
+    description = "Detects execution of an ARTEMIS autonomous pentest sub-agent running the forked Codex CLI with ARTEMIS-specific flags (--wait-for-followup, --instance-id, --log-session-dir)."
+    severity = "High"
+    category = "agentic-frameworks"
+    tactic = "TA0002"
+    technique = "T1059"
+    log_source = "EDR / OS PROCESS_LAUNCH"
+    source_format = "sigma"
+    source_repo = "ThreatDefence/agentic-attack-detections"
+    source_file = "frameworks/artemis/sigma/process_creation/proc_creation_artemis_codex_subagent.yml"
+    source_commit = "e442c326c34e"
+    source_rule_id = "2454e7c4-6eef-53a7-a1db-ad4c8ed4152f"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    (
+      $e.metadata.event_type = "PROCESS_LAUNCH" or
+      $e.metadata.event_type = "PROCESS_UNCATEGORIZED"
+    )
+    $e.target.process.command_line = /\sexec\s/ nocase
+    $e.target.process.command_line = /--wait-for-followup/ nocase
+    $e.target.process.command_line = /--instance-id/ nocase
+    $e.target.process.command_line = /--log-session-dir/ nocase
+
+  outcome:
+    $risk_score = 75
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $parent_process = $e.principal.process.file.full_path
+    $target_process = $e.target.process.file.full_path
+    $command_line = $e.target.process.command_line
+
+  condition:
+    $e
+}

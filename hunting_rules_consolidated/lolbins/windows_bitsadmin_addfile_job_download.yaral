@@ -1,0 +1,40 @@
+rule windows_bitsadmin_addfile_job_download {
+  meta:
+    author = "Muhammad Hassoub"
+    description = "Detects bitsadmin.exe invoked with /addfile, /addfileset, or /addfilewithranges arguments for multi-step BITS job staging and downloads, closing the non-localhost /addfile gap alongside curated bitsadmin /transfer detections."
+    severity = "Medium"
+    category = "lolbins"
+    tactic = "TA0005, TA0003"
+    technique = "T1197, T1105"
+    log_source = "WINEVTLOG / Sysmon / EDR PROCESS_LAUNCH"
+    source_format = "cql_markdown"
+    source_repo = "mguideit/CrowdStrike-CQL-Hunting-Leads"
+    source_file = "Leads/Defense Evasion/Bitsadmin.exe---Process-Lineage.md"
+    source_commit = "0615f50b0452"
+    source_rule_id = "cql:Leads/Defense Evasion/Bitsadmin.exe---Process-Lineage.md"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "partial"
+    related_curated_rules = "ttp_bitsadmin__transfer, i_methodology_t1197_bitsadmin_localhost_persistence, i_methodology_t1197_bitsadmin_exe_transfer, i_methodology_t1197_uncommon_process_launching_bitsadmin_transfer, ttp_windows_bitsadmin_uncommon_job_creation_arguments"
+
+  events:
+    $e.metadata.event_type = "PROCESS_LAUNCH"
+    (
+      $e.target.process.file.full_path = /\\bitsadmin\.exe$/ nocase or
+      $e.target.process.command_line = /\bbitsadmin(?:\.exe)?\b/ nocase
+    )
+    // Scoped to /addfile variants since /transfer is already covered by curated detection ttp_bitsadmin__transfer.
+    re.regex($e.target.process.command_line, `(?:^|\s)[-/]addfile(?:set|withranges)?(?:\s|$)`) nocase
+
+  outcome:
+    $risk_score = 65
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $parent_process = $e.principal.process.file.full_path
+    $target_process = $e.target.process.file.full_path
+    $target_command_line = $e.target.process.command_line
+
+  condition:
+    $e
+}

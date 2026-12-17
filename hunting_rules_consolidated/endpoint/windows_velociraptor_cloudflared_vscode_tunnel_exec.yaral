@@ -1,0 +1,43 @@
+rule windows_velociraptor_cloudflared_vscode_tunnel_exec {
+  meta:
+    author = "Muhammad Hassoub"
+    description = "Detects Windows execution of Velociraptor, cloudflared, or Visual Studio Code in tunnel mode (including code-insiders.exe), closing curated detection gaps on standalone Velociraptor launches and interactive VS Code tunnels without license flags or output redirection."
+    severity = "Medium"
+    category = "endpoint"
+    tactic = "TA0011"
+    technique = "T1572, T1219"
+    log_source = "WINEVTLOG / Sysmon / EDR PROCESS_LAUNCH"
+    source_format = "cql_markdown"
+    source_repo = "mguideit/CrowdStrike-CQL-Hunting-Leads"
+    source_file = "Leads/Command and Control/Velociraptor-and-Tunneling-Tools-on-Servers.md"
+    source_commit = "0615f50b0452"
+    source_rule_id = "cql:Leads/Command and Control/Velociraptor-and-Tunneling-Tools-on-Servers.md"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "partial"
+    related_curated_rules = "i_methodology_t1572_cloudflare_tunnel_creation, ttp_windows_vscode_remote_tunnel_abuse, i_methodology_t1219_001_vscode_tunnel_with_redirect, ttp_windows_velociraptor_launches_shell_process, ttp_windows_velociraptor_service_install"
+
+  events:
+    $e.metadata.event_type = "PROCESS_LAUNCH"
+    (
+      $e.target.process.file.full_path = /(?:^|\\)(?:velociraptor|cloudflared)\.exe$/ nocase or
+      (
+        $e.target.process.file.full_path = /(?:^|\\)code(?:-insiders)?\.exe$/ nocase and
+        $e.target.process.command_line = /\stunnel\b/ nocase
+      )
+    )
+
+  outcome:
+    // Elevate risk score on server assets; scope to server asset groups before alerting to reduce developer workstation noise.
+    $risk_score = if($e.principal.asset.type = "SERVER", 75, 50)
+    $asset_is_server = if($e.principal.asset.type = "SERVER", 1, 0)
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $parent_process = $e.principal.process.file.full_path
+    $target_process = $e.target.process.file.full_path
+    $target_command_line = $e.target.process.command_line
+
+  condition:
+    $e
+}

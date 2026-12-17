@@ -1,0 +1,38 @@
+rule windows_adcs_certighost_ghost_machine_account {
+  meta:
+    author = "Swachchhanda Shrawan Poudel (Nextron Systems)"
+    description = "Detects Active Directory computer account creation (Windows Security Event 4741) matching the GHOST*$ naming convention used by the CVE-2026-54121 (Certighost) exploit tooling."
+    severity = "High"
+    category = "identity"
+    tactic = "TA0003, TA0004, TA0006"
+    technique = "T1136.002, T1649"
+    log_source = "WINEVTLOG Security (Event 4741)"
+    source_format = "sigma"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Exploits/CVE-2026-54121/win_security_adcs_certighost_ghost_machine_account_creation.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "fa0bac5f-d170-4a91-9780-1ad71dc1f49e"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.log_type = "WINEVTLOG"
+    $e.metadata.event_type = "USER_RESOURCE_CREATION"
+    // Event ID 4741: A computer account was created
+    $e.metadata.product_event_type = "4741"
+    // WINEVTLOG Gold CBN maps TargetUserName (retaining trailing $) to target.user.userid
+    $e.target.user.userid = /^GHOST.*\$$/ nocase
+
+  outcome:
+    $risk_score = 85
+    $dc_hostname = $e.principal.hostname
+    $creator_user = $e.principal.user.userid
+    $created_machine_account = $e.target.user.userid
+    $target_hostname = $e.target.hostname
+
+  condition:
+    $e
+}

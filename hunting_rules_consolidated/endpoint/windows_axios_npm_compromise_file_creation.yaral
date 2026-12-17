@@ -1,0 +1,43 @@
+rule windows_axios_npm_compromise_file_creation {
+  meta:
+    author = "Swachchhanda Shrawan Poudel (Nextron Systems)"
+    description = "Detects Windows file creation artifacts from node.exe or powershell.exe linked to the March 2026 Axios NPM supply chain compromise (wt.exe, system.bat in ProgramData, or 6202033.vbs/.ps1 in user Temp)."
+    severity = "High"
+    category = "endpoint"
+    tactic = "TA0001"
+    technique = "T1195.002"
+    log_source = "WINDOWS_SYSMON / EDR FILE_CREATION"
+    source_format = "sigma"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Malware/Axios-NPM-Compromise/file_event_win_axios_npm_compromise_indicators.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "cd6386fa-bb9a-4b67-b006-786b6ab5d2ba"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.event_type = "FILE_CREATION"
+    (
+      $e.principal.process.file.full_path = /\\(?:node|powershell)\.exe$/ nocase or
+      any $e.principal.process.file.names = /^(?:node|powershell)\.exe$/ nocase
+    )
+    // Match both drive-letter paths (Sysmon/MDE) and NT device paths (CS_EDR).
+    (
+      $e.target.file.full_path = /(?:^C:|\\Device\\HarddiskVolume\d+)\\ProgramData\\(?:wt\.exe|system\.bat)$/ nocase or
+      $e.target.file.full_path = /(?:^C:|\\Device\\HarddiskVolume\d+)\\Users\\[^\\]+\\AppData\\Local\\Temp\\6202033\.(?:vbs|ps1)$/ nocase
+    )
+
+  outcome:
+    $risk_score = 85
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $acting_process_path = $e.principal.process.file.full_path
+    $acting_process_names = array_distinct($e.principal.process.file.names)
+    $target_file_path = $e.target.file.full_path
+
+  condition:
+    $e
+}

@@ -1,0 +1,38 @@
+rule aws_cognito_signup_artex_artifacts {
+  meta:
+    author = "ThreatDefence"
+    description = "Detects AWS Cognito SignUp attempts in CloudTrail referencing custom:isAdmin privilege-escalation attributes or artex- tenant artifacts observed in ARTEX agentic attacks."
+    severity = "High"
+    category = "agentic-frameworks"
+    tactic = "TA0003, TA0004"
+    technique = "T1078.004, T1136.003"
+    log_source = "AWS_CLOUDTRAIL"
+    source_format = "sigma"
+    source_repo = "ThreatDefence/agentic-attack-detections"
+    source_file = "frameworks/artex/sigma/cloud/aws/aws_cognito_signup_artex_artifacts.yml"
+    source_commit = "e442c326c34e"
+    source_rule_id = "d5e48c3b-e7a2-595f-80f1-5fe5e2602d4f"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.log_type = "AWS_CLOUDTRAIL"
+    $e.target.application = "cognito-idp.amazonaws.com" nocase
+    $e.metadata.product_event_type = "SignUp" nocase
+    // AWS_CLOUDTRAIL CBN maps errorMessage -> security_result.description;
+    // note: requestParameters.userAttributes is unmapped for cognito-idp.amazonaws.com in default CBN
+    $e.security_result.description = /(?:custom:isAdmin|artex-)/ nocase
+
+  outcome:
+    $risk_score = 80
+    $principal_user = $e.principal.user.userid
+    $principal_ips = array_distinct($e.principal.ip)
+    $http_user_agent = $e.network.http.user_agent
+    $error_descriptions = array_distinct($e.security_result.description)
+
+  condition:
+    $e
+}

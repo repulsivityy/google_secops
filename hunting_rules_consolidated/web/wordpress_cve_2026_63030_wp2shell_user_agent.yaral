@@ -1,0 +1,42 @@
+rule wordpress_cve_2026_63030_wp2shell_user_agent {
+  meta:
+    author = "Swachchhanda Shrawan Poudel (Nextron Systems)"
+    description = "Detects web server and proxy HTTP requests carrying the hardcoded wp2shell User-Agent used across all exploitation phases of the CVE-2026-63030 / CVE-2026-60137 WordPress RCE PoC."
+    severity = "High"
+    category = "web"
+    tactic = "TA0001"
+    technique = "T1190"
+    log_source = "Web Server / Proxy / Load Balancer HTTP"
+    source_format = "sigma"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Exploits/CVE-2026-63030/web_exploit_cve_2026_63030_wp2shell_tool_useragent.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "a7c4e2f9-1b38-4d5c-9e72-3f4a5b6c7d8e"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "partial"
+    related_curated_rules = "wordpress_wp2shell_plugin_access, ttp_wordpress_suspicious_network_requests_to_admin_endpoints"
+
+  events:
+    // Accept all HTTP-carrying UDM event types across proxy, Apache, and GCP Load Balancing parsers
+    (
+      $e.metadata.event_type = "NETWORK_HTTP" or
+      $e.metadata.event_type = "NETWORK_CONNECTION" or
+      $e.metadata.event_type = "STATUS_UPDATE" or
+      $e.metadata.event_type = "STATUS_UNCATEGORIZED"
+    )
+    $e.network.application_protocol = "HTTP"
+    $e.network.http.user_agent = "wp2shell" nocase
+
+  outcome:
+    $risk_score = 85
+    $principal_ips = array_distinct($e.principal.ip)
+    $target_hostname = $e.target.hostname
+    $target_url = $e.target.url
+    $http_method = $e.network.http.method
+    $http_user_agent = $e.network.http.user_agent
+
+  condition:
+    $e
+}

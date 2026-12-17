@@ -1,0 +1,45 @@
+rule apex_agent_command_markers {
+  meta:
+    author = "ThreatDefence"
+    description = "Detects Pensar Apex agentic pentest framework command-line markers including default pensar-apex / PensarBot/1.0 headers, callback listener base64 payload, and APEX_* helper variables and heredocs."
+    severity = "High"
+    category = "agentic-frameworks"
+    tactic = "TA0002, TA0043"
+    technique = "T1059.004, T1595.002"
+    log_source = "EDR / OS PROCESS_LAUNCH"
+    source_format = "sigma"
+    source_repo = "ThreatDefence/agentic-attack-detections"
+    source_file = "frameworks/apex/sigma/process_creation/proc_creation_apex_agent_commands.yml"
+    source_commit = "e442c326c34e"
+    source_rule_id = "b406fa4b-5031-59e7-b5da-3d7408594f21"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    (
+      $e.metadata.event_type = "PROCESS_LAUNCH" or
+      $e.metadata.event_type = "PROCESS_UNCATEGORIZED"
+    )
+    (
+      re.regex(
+        $e.target.process.command_line,
+        `(?:User-Agent: pensar-apex|PensarBot/1\.0|process\.env\.APEX_CB_PROBE|APEX_(?:HIDDEN|FILE)_PAYLOAD_COUNT|__APEX_GREP_EXIT_|<<'APEX_(?:GLOB|LIST)_PY')`
+      ) nocase or
+      // Base64 prefix of `"use strict";\n// Apex callback listener` passed to node -e
+      $e.target.process.command_line = /InVzZSBzdHJpY3QiOwovLyBBcGV4IGNhbGxiYWNrIGxpc3RlbmVy/
+    )
+
+  outcome:
+    $risk_score = 75
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $parent_process = $e.principal.process.file.full_path
+    $target_process = $e.target.process.file.full_path
+    $command_line = $e.target.process.command_line
+
+  condition:
+    $e
+}

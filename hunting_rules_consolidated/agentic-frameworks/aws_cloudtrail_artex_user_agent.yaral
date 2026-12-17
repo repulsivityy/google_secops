@@ -1,0 +1,38 @@
+rule aws_cloudtrail_artex_user_agent {
+  meta:
+    author = "ThreatDefence"
+    description = "Detects AWS CloudTrail API calls whose HTTP User-Agent identifies the ARTEX (ScopeWeaver) autonomous agentic attack framework."
+    severity = "High"
+    category = "agentic-frameworks"
+    tactic = "TA0007"
+    technique = "T1580"
+    log_source = "AWS_CLOUDTRAIL"
+    source_format = "sigma"
+    source_repo = "ThreatDefence/agentic-attack-detections"
+    source_file = "frameworks/artex/sigma/cloud/aws/aws_cloudtrail_artex_user_agent.yml"
+    source_commit = "e442c326c34e"
+    source_rule_id = "ea96b8da-687c-502e-b65b-938836e55638"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "partial"
+    related_curated_rules = "ttp_aws_offsec_user_agent_activity, ttp_network_artex_http_toolmarks_and_probes"
+
+  events:
+    $e.metadata.log_type = "AWS_CLOUDTRAIL"
+    re.regex(
+      $e.network.http.user_agent,
+      `(?:artex-(?:readonly|pentest|audit|verify|spawn|worker|enrich)/|artex-(?:i21861-canary|canary-|agent|judge-|auth-pentest|authorized-pentest)|mozilla/5\.0 (?:\(artex\)|artex)|artexverify/|artex/1\.0|scopeweaver|spa-api-recon)`
+    ) nocase
+
+  outcome:
+    $risk_score = 80
+    $principal_user = $e.principal.user.userid
+    $principal_ips = array_distinct($e.principal.ip)
+    $target_application = $e.target.application
+    $event_name = $e.metadata.product_event_type
+    $http_user_agent = $e.network.http.user_agent
+
+  condition:
+    $e
+}

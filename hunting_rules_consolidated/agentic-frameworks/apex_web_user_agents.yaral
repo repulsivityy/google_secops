@@ -1,0 +1,45 @@
+rule apex_web_user_agents {
+  meta:
+    author = "ThreatDefence"
+    description = "Detects web server and proxy HTTP requests carrying the default Pensar Apex agentic pentest User-Agent headers (pensar-apex or PensarBot/1.0)."
+    severity = "High"
+    category = "agentic-frameworks"
+    tactic = "TA0043"
+    technique = "T1595.002"
+    log_source = "Web Server / Proxy / Load Balancer HTTP"
+    source_format = "sigma"
+    source_repo = "ThreatDefence/agentic-attack-detections"
+    source_file = "frameworks/apex/sigma/web/web_apex_user_agents.yml"
+    source_commit = "e442c326c34e"
+    source_rule_id = "f181a426-daa5-50b4-9928-25087e51b8ba"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    // Accept all HTTP-carrying UDM event types across proxy, Apache, and GCP Load Balancing parsers
+    (
+      $e.metadata.event_type = "NETWORK_HTTP" or
+      $e.metadata.event_type = "NETWORK_CONNECTION" or
+      $e.metadata.event_type = "STATUS_UPDATE" or
+      $e.metadata.event_type = "STATUS_UNCATEGORIZED"
+    )
+    $e.network.application_protocol = "HTTP"
+    (
+      $e.network.http.user_agent = /^pensar-apex/ nocase or
+      re.regex($e.network.http.user_agent, `PensarBot/1\.0`) nocase
+    )
+
+  outcome:
+    $risk_score = 75
+    $principal_ips = array_distinct($e.principal.ip)
+    $target_hostname = $e.target.hostname
+    $target_url = $e.target.url
+    $http_method = $e.network.http.method
+    $http_user_agent = $e.network.http.user_agent
+
+  condition:
+    $e
+}

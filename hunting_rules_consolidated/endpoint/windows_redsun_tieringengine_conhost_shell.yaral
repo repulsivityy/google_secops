@@ -1,0 +1,70 @@
+rule windows_redsun_tieringengine_conhost_shell {
+  meta:
+    author = "Swachchhanda Shrawan Poudel (Nextron Systems), @unresolvedhost"
+    description = "Detects two stages of the RedSun post-exploitation process chain where TieringEngineService.exe spawns an argument-less conhost.exe as SYSTEM or a rogue conhost.exe descended from TieringEngineService.exe spawns a command shell."
+    severity = "High"
+    category = "endpoint"
+    tactic = "TA0004, TA0005"
+    technique = "T1036.005, T1134.002"
+    log_source = "WINEVTLOG / Sysmon / EDR PROCESS_LAUNCH"
+    source_format = "sigma"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Exploits/RedSun/proc_creation_win_redsun_conhost_via_tiering_engine.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "2ad78473-6978-40f5-b8f1-89c7e1c27a1a"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.event_type = "PROCESS_LAUNCH"
+
+    // Match SYSTEM or machine account across localized Windows user formats and EDR fields.
+    $actor_user = strings.coalesce(
+      $e.target.user.userid,
+      $e.principal.user.userid,
+      $e.principal.user.user_display_name
+    )
+    $actor_user = /(?:AUTHORI|AUTORI|^SYSTEM$|\$)/ nocase
+
+    (
+      // Stage 1: TieringEngineService.exe spawns bare argument-less conhost.exe.
+      (
+        (
+          $e.principal.process.file.full_path = /\\TieringEngineService\.exe$/ nocase or
+          $e.target.process.parent_process.file.full_path = /\\TieringEngineService\.exe$/ nocase
+        ) and
+        $e.target.process.file.full_path = /\\conhost\.exe$/ nocase and
+        $e.target.process.command_line = /conhost\.exe"?\s*$/ nocase
+      ) or
+      // Stage 2: Three-level chain TieringEngineService.exe -> conhost.exe -> shell.
+      (
+        (
+          $e.principal.process.parent_process.file.full_path = /\\TieringEngineService\.exe$/ nocase or
+          any $e.principal.process.parent_process.file.names = /^TieringEngineService\.exe$/ nocase or
+          any $e.target.process.parent_process.parent_process.file.names = /^TieringEngineService\.exe$/ nocase
+        ) and
+        (
+          $e.principal.process.file.full_path = /\\conhost\.exe$/ nocase or
+          $e.target.process.parent_process.file.full_path = /\\conhost\.exe$/ nocase
+        ) and
+        $e.target.process.file.full_path = /\\(?:cmd|powershell_ise|powershell|pwsh)\.exe$/ nocase
+      )
+    )
+
+  outcome:
+    $risk_score = 85
+    $principal_hostname = $e.principal.hostname
+    $actor = $actor_user
+    $parent_process = strings.coalesce(
+      $e.principal.process.file.full_path,
+      $e.target.process.parent_process.file.full_path
+    )
+    $target_process = $e.target.process.file.full_path
+    $target_command_line = $e.target.process.command_line
+
+  condition:
+    $e
+}

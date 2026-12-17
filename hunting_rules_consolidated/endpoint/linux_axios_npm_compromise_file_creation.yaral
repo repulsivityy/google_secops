@@ -1,0 +1,39 @@
+rule linux_axios_npm_compromise_file_creation {
+  meta:
+    author = "Swachchhanda Shrawan Poudel (Nextron Systems)"
+    description = "Detects curl creating /tmp/ld.py on Linux hosts, matching the dropped RAT staging indicator from the March 2026 Axios NPM supply chain compromise (plain-crypto-js@4.2.1)."
+    severity = "High"
+    category = "endpoint"
+    tactic = "TA0001, TA0011"
+    technique = "T1105, T1195.002"
+    log_source = "LINUX_SYSMON / EDR FILE_CREATION"
+    source_format = "sigma"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Malware/Axios-NPM-Compromise/file_event_lnx_axios_npm_compromise_indicators.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "b7cb840c-11f6-47f7-b3ef-5524739c9077"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.event_type = "FILE_CREATION"
+    (
+      re.regex($e.principal.process.file.full_path, `/curl$`) or
+      any $e.principal.process.file.names = "curl"
+    )
+    $e.target.file.full_path = "/tmp/ld.py"
+
+  outcome:
+    $risk_score = 85
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $acting_process_path = $e.principal.process.file.full_path
+    $acting_process_names = array_distinct($e.principal.process.file.names)
+    $target_file_path = $e.target.file.full_path
+
+  condition:
+    $e
+}

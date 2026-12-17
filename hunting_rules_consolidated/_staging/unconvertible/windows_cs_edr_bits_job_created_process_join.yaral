@@ -1,0 +1,63 @@
+// STAGED (unconvertible - CS_EDR proprietary telemetry, bounded match window, and environment-specific exclusions required):
+// Prerequisites before promoting to active detection:
+// 1. Relies on CrowdStrike Falcon proprietary BITSJobCreated telemetry (mapped in CS_EDR CBN to SERVICE_CREATION with additional.fields["rpc_client_process_id"]), as Windows Microsoft-Windows-Bits-Client Event IDs 3/4/59 do not normalize equivalent client PID and target file fields in default WINEVTLOG CBN.
+// 2. Replaces CQL defineTable() full-history lookup with a 1h YARA-L match window; long-lived client processes spawned more than 1 hour before BITS job creation will not join.
+// 3. Requires environment-specific process and destination-path exclusion reference lists (browsers, OneDrive, SCCM/Intune, Windows Update, vendor updaters) to control noise.
+
+rule windows_cs_edr_bits_job_created_process_join {
+  meta:
+    author = "Muhammad Hassoub"
+    description = "Correlates CrowdStrike CS_EDR BITSJobCreated events from non-SYSTEM accounts with the originating ProcessRollup2 process via rpc_client_process_id to identify suspicious COM or utility BITS transfers."
+    severity = "Medium"
+    category = "lolbins"
+    tactic = "TA0005, TA0003"
+    technique = "T1197"
+    log_source = "CS_EDR SERVICE_CREATION and PROCESS_LAUNCH"
+    source_format = "cql_markdown"
+    source_repo = "mguideit/CrowdStrike-CQL-Hunting-Leads"
+    source_file = "Leads/Defense Evasion/Bitsadmin.exe-BITSJobCreated.md"
+    source_commit = "0615f50b0452"
+    source_rule_id = "cql:Leads/Defense Evasion/Bitsadmin.exe-BITSJobCreated.md"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "partial"
+    related_curated_rules = "ttp_bitsadmin__transfer, i_methodology_t1197_suspicious_bitstransfer_usage, ttp_windows_bitsadmin_uncommon_job_creation_arguments"
+
+  events:
+    $bits.metadata.log_type = "CS_EDR"
+    $bits.metadata.event_type = "SERVICE_CREATION"
+    $bits.metadata.product_event_type = "BITSJobCreated"
+    $bits.principal.user.user_display_name != ""
+    $bits.principal.user.user_display_name != /(?:SYSTEM|\$)/ nocase
+    $bits.target.file.full_path != /(?:\\AppData\\Local|chrome|edge|mozilla|\\HP)/ nocase
+    $host = strings.to_lower($bits.principal.hostname)
+    $client_pid = $bits.additional.fields["rpc_client_process_id"]
+
+    $proc.metadata.log_type = "CS_EDR"
+    $proc.metadata.event_type = "PROCESS_LAUNCH"
+    $proc.metadata.product_event_type = "ProcessRollup2"
+    $proc.target.process.file.full_path != /OneDrive/ nocase
+    $host = strings.to_lower($proc.principal.hostname)
+    // Extract CrowdStrike 64-bit TargetProcessId from CS:<cid>:<aid>:<TargetProcessId>.
+    $client_pid = re.capture($proc.target.process.product_specific_process_id, `:(\d+)$`)
+
+    $host != ""
+    $client_pid != ""
+    $proc.metadata.event_timestamp.seconds <= $bits.metadata.event_timestamp.seconds
+
+  match:
+    $host, $client_pid over 1h
+
+  outcome:
+    $risk_score = max(55)
+    $principal_users = array_distinct($bits.principal.user.user_display_name)
+    $downloaded_files = array_distinct($bits.target.file.full_path)
+    $downloader_processes = array_distinct($proc.target.process.file.full_path)
+    $downloader_parents = array_distinct($proc.principal.process.file.full_path)
+    $downloader_command_lines = array_distinct($proc.target.process.command_line)
+    $downloader_sha256s = array_distinct($proc.target.process.file.sha256)
+
+  condition:
+    $bits and $proc
+}

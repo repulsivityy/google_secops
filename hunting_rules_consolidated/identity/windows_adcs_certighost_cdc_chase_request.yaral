@@ -1,0 +1,39 @@
+rule windows_adcs_certighost_cdc_chase_request {
+  meta:
+    author = "Swachchhanda Shrawan Poudel (Nextron Systems)"
+    description = "Detects ADCS certificate requests (Windows Security Event 4886) containing the cdc: (Client DC) enrollment attribute used in CVE-2026-54121 (Certighost) rogue DC chase exploitation."
+    severity = "High"
+    category = "identity"
+    tactic = "TA0004, TA0006"
+    technique = "T1649"
+    log_source = "WINEVTLOG Security (ADCS Event 4886)"
+    source_format = "sigma"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Exploits/CVE-2026-54121/win_security_adcs_certighost_cdc_chase_request.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "c4a1f389-2e6b-4d9a-8f0c-b73e5a12d947"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.log_type = "WINEVTLOG"
+    // Event ID 4886: Certificate Services received a certificate request (requires CA AuditFilter 0x04 + Certification Services auditing)
+    $e.metadata.product_event_type = "4886"
+    // WINEVTLOG Gold CBN maps XML/JSON EventData Attributes to additional.fields["Attributes"];
+    // in multi-domain forests, exclude legitimate cross-domain DC targets via a tenant Reference List
+    $e.additional.fields["Attributes"] = /\bcdc:/ nocase
+
+  outcome:
+    $risk_score = 85
+    $ca_hostname = $e.principal.hostname
+    $requester = $e.additional.fields["Requester"]
+    $request_id = $e.additional.fields["RequestId"]
+    $request_attributes = $e.additional.fields["Attributes"]
+    $certificate_subject = $e.additional.fields["Subject"]
+
+  condition:
+    $e
+}

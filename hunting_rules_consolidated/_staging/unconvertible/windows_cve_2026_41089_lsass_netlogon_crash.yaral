@@ -1,0 +1,55 @@
+// STAGED (unconvertible / WINEVTLOG CBN parser dependency):
+// Chronicle's default WINEVTLOG Gold CBN parser (winevtlog_gold_mapping.include) for
+// SourceName == "Application Error" Event ID 1000 only groks FaultingApplicationPath and
+// FaultingModulePath from rendered `Message` text into additional.fields, and does NOT map
+// structured EventData fields AppName, ModuleName, or ExceptionCode (0xc0000409) to UDM.
+// This best-effort rule relies on additional.fields["Message"] being populated by collectors
+// that forward pre-rendered Windows Message strings (raw XML-only EventData without Message
+// will NOT match). Add a WINEVTLOG parser extension mapping AppName, ModuleName, and
+// ExceptionCode before promoting to active detections.
+rule windows_cve_2026_41089_lsass_netlogon_crash {
+  meta:
+    author = "Swachchhanda Shrawan Poudel (Nextron Systems)"
+    description = "Best-effort staged rule for LSASS crashes in netlogon.dll with STATUS_STACK_BUFFER_OVERRUN (0xc0000409) indicating CVE-2026-41089 exploitation (requires rendered Message forwarding or WINEVTLOG parser extension for ExceptionCode)."
+    severity = "High"
+    category = "endpoint"
+    tactic = "TA0040"
+    technique = "T1499"
+    log_source = "WINEVTLOG Application (Application Error Event 1000)"
+    source_format = "sigma"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Exploits/CVE-2026-41089/win_application_error_exploit_cve_2026_41089_lsass_netlogon_crash.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "f8a66a02-4a16-46e5-b7fd-a42c8a93d137"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.log_type = "WINEVTLOG"
+    // Event ID 1000 (Provider: Application Error): Faulting application crash
+    $e.metadata.product_name = "Application Error" nocase
+    $e.metadata.product_event_type = "1000"
+    (
+      $e.additional.fields["FaultingApplicationPath"] = /(?:^|\\)lsass\.exe$/ nocase or
+      $e.additional.fields["Message"] = /\blsass\.exe\b/ nocase
+    )
+    (
+      $e.additional.fields["FaultingModulePath"] = /(?:^|\\)netlogon\.dll$/ nocase or
+      $e.additional.fields["Message"] = /\bnetlogon\.dll\b/ nocase
+    )
+    // STATUS_STACK_BUFFER_OVERRUN (0xc0000409) is not extracted by default WINEVTLOG CBN
+    $e.additional.fields["Message"] = /\b(?:0x)?c0000409\b/ nocase
+
+  outcome:
+    $risk_score = 85
+    $principal_hostname = $e.principal.hostname
+    $faulting_application_path = $e.additional.fields["FaultingApplicationPath"]
+    $faulting_module_path = $e.additional.fields["FaultingModulePath"]
+    $event_message = $e.additional.fields["Message"]
+
+  condition:
+    $e
+}

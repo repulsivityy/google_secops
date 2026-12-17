@@ -1,0 +1,40 @@
+rule ares_linux_impacket_addcomputer_machine_account {
+  meta:
+    author = "ThreatDefence"
+    description = "Detects Ares agentic Active Directory attack tooling invoking impacket-addcomputer to mint machine accounts with the hardcoded ARES-<8 uppercase hex> naming prefix for RBCD abuse."
+    severity = "High"
+    category = "agentic-frameworks"
+    tactic = "TA0003"
+    technique = "T1136.002"
+    log_source = "LINUX_SYSMON / AUDITD / EDR PROCESS_LAUNCH"
+    source_format = "sigma"
+    source_repo = "ThreatDefence/agentic-attack-detections"
+    source_file = "frameworks/ares/sigma/process_creation/proc_creation_lnx_ares_machine_account.yml"
+    source_commit = "e442c326c34e"
+    source_rule_id = "3677dece-25bf-5667-92bc-36b7951a6616"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    (
+      $e.metadata.event_type = "PROCESS_LAUNCH" or
+      $e.metadata.event_type = "PROCESS_UNCATEGORIZED"
+    )
+    $e.target.process.command_line = /addcomputer/ nocase
+    // Case-sensitive match on Ares's hardcoded uppercase hex computer name format
+    $e.target.process.command_line = /-computer-name\s+ARES-[0-9A-F]{8}(?:\s|$)/
+
+  outcome:
+    $risk_score = 80
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $parent_process = $e.principal.process.file.full_path
+    $target_process = $e.target.process.file.full_path
+    $command_line = $e.target.process.command_line
+
+  condition:
+    $e
+}
