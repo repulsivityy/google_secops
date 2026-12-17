@@ -1,6 +1,6 @@
 rule artex_cloud_armor_multi_vector_waf_burst {
   meta:
-    author = "dominicchua"
+    author = "GTI GSA"
     description = "Detects a single source IP triggering multiple GCP Cloud Armor WAF DENY matches (Preview or Enforced) across distinct URIs in GCP_LOADBALANCING logs, observed during ARTEX autonomous web testing."
     severity = "High"
     category = "hunt_leads"

@@ -1,6 +1,6 @@
 rule artex_cli_api_recon_and_sqli_fuzzing {
   meta:
-    author = "dominicchua"
+    author = "GTI GSA"
     description = "Detects scripted CLI HTTP clients (e.g., curl) conducting API enumeration, .git exposure checks, and SQLi/XSS fuzzing across GCP Load Balancing (Cloud Armor) and Apache logs."
     severity = "Medium"
     category = "hunt_leads"

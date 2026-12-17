@@ -1,6 +1,6 @@
 rule artex_http_intent_id_and_xss_marker_probe {
   meta:
-    author = "dominicchua"
+    author = "GTI GSA"
     description = "Detects ARTEX intent-ID web probes (e.g., window.i108xss, i108xss2) and synthetic XSS marker payloads in GCP Cloud Armor / Load Balancing and Apache HTTP logs."
     severity = "High"
     category = "hunt_leads"

@@ -15,6 +15,7 @@ This folder tracks empirical lab tests against Google SecOps — documenting eac
 - Never copy Google Curated Detection YARA-L source text into this repo.
 - Never commit raw `.evtx`, `.pcap`, `.pcapng`, `.raw`, or unredacted JSON logs.
 - Replace real hostnames, usernames, and internal IPs with placeholders (`<LAB_HOST>`, `<USER>`, `192.0.2.x`, `example.invalid`).
+- Always set `author = "GTI GSA"` in custom/lab rule `meta:` blocks (never use personal names or LDAP usernames).
 
 ## Git Workflow Note
 
