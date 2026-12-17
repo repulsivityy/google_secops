@@ -1,0 +1,45 @@
+rule windows_cve_2025_24054_library_ms_motw {
+  meta:
+    author = "Muhammad Hassoub"
+    description = "Detects Mark-of-the-Web (Zone.Identifier ADS or MotwWritten) written to a .library-ms file, associated with CVE-2025-24054 NTLM hash disclosure."
+    severity = "Medium"
+    category = "endpoint"
+    tactic = "TA0006"
+    technique = "T1187"
+    log_source = "EDR / Sysmon FILE_CREATION (ADS / MotwWritten)"
+    source_format = "cql_markdown"
+    source_repo = "mguideit/CrowdStrike-CQL-Hunting-Leads"
+    source_file = "Leads/Execution/NTLM-Hash-Leak---CVE-2025-24054.md"
+    source_commit = "0615f50b0452"
+    source_rule_id = "cql:Leads/Execution/NTLM-Hash-Leak---CVE-2025-24054.md"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    (
+      $e.metadata.event_type = "FILE_CREATION" or
+      $e.metadata.event_type = "FILE_MODIFICATION"
+    )
+    (
+      // Sysmon Event ID 15 (FileCreateStreamHash) and EDRs logging NTFS ADS paths
+      $e.target.file.full_path = /\.library-ms:Zone\.Identifier$/ nocase or
+      // CrowdStrike Falcon MotwWritten events mapped to UDM
+      (
+        $e.metadata.product_event_type = "MotwWritten" nocase and
+        $e.target.file.full_path = /\.library-ms$/ nocase
+      )
+    )
+
+  outcome:
+    $risk_score = 60
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $acting_process = $e.principal.process.file.full_path
+    $target_file_path = $e.target.file.full_path
+
+  condition:
+    $e
+}

@@ -59,7 +59,36 @@ STOPWORDS = frozenset({
     "ttp", "win", "windows", "lnx", "linux", "mac", "macos", "proc",
     "process", "creation", "file", "generic", "hunting", "alert", "new",
     "unknown", "uncommon", "unusual", "command", "line", "system",
+    "cve", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "2027",
+    "exe", "dll", "dir", "temp", "tmp", "staged", "staging", "path", "name",
+    "names", "seen", "exploit", "exploitation", "access", "web", "shell",
+    "network", "host", "user", "script", "server", "client", "service",
 })
+
+SIGMA_TACTIC_MAP = {
+    "reconnaissance": "TA0043",
+    "resource-development": "TA0042",
+    "resource_development": "TA0042",
+    "initial-access": "TA0001",
+    "initial_access": "TA0001",
+    "execution": "TA0002",
+    "persistence": "TA0003",
+    "privilege-escalation": "TA0004",
+    "privilege_escalation": "TA0004",
+    "defense-evasion": "TA0005",
+    "defense_evasion": "TA0005",
+    "stealth": "TA0005",
+    "credential-access": "TA0006",
+    "credential_access": "TA0006",
+    "discovery": "TA0007",
+    "lateral-movement": "TA0008",
+    "lateral_movement": "TA0008",
+    "collection": "TA0009",
+    "command-and-control": "TA0011",
+    "command_and_control": "TA0011",
+    "exfiltration": "TA0010",
+    "impact": "TA0040",
+}
 
 LOLBIN_KEYWORDS = (
     "certutil", "mshta", "rundll32", "regsvr32", "bitsadmin", "wmic", "cscript",
@@ -252,8 +281,14 @@ def parse_sigma_file(
   if not isinstance(tags, list):
     tags = [str(tags)]
   tags_str = " ".join(str(t) for t in tags)
-  tactics = sorted({m.upper() for m in TACTIC_RE.findall(tags_str)})
-  # Also map sigma attack.<tactic_name> tags cleanly later if needed.
+  tactic_set = {m.upper() for m in TACTIC_RE.findall(tags_str)}
+  for t in tags:
+    tl = str(t).strip().lower()
+    if tl.startswith("attack."):
+      mapped = SIGMA_TACTIC_MAP.get(tl[7:])
+      if mapped:
+        tactic_set.add(mapped)
+  tactics = sorted(tactic_set)
   techniques = sorted({m.upper() for m in TECHNIQUE_RE.findall(tags_str)})
 
   payload = {
@@ -392,41 +427,54 @@ def build_shortlist(
     parsed: dict[str, Any],
     catalog_rules: list[dict[str, Any]],
     limit: int,
+    token_df: dict[str, int] | None = None,
 ) -> list[dict[str, Any]]:
   if not catalog_rules or limit <= 0:
     return []
+  import math
+  n_docs = max(1, len(catalog_rules))
   techs = set(parsed.get("techniques", []))
   parent_techs = {t.split(".")[0] for t in techs}
   tactics = set(parsed.get("tactics", []))
-  q_tokens = tokenize(parsed.get("title", ""))
-  # Add distinctive tokens from detection/query (e.g., exe names / tools).
+  title = parsed.get("title", "")
+  q_tokens = tokenize(f"{title} {parsed.get('source_file', '')}")
+  # Extract distinctive tokens (CVE numeric suffixes, exe/tool names).
   payload_str = json.dumps(parsed.get("payload", {}), default=str)
-  for m in re.findall(r"\b([A-Za-z0-9_-]{4,}\.(?:exe|dll|ps1|vbs|sh|py))\b", payload_str, re.IGNORECASE):
-    q_tokens.add(m.lower().split(".")[0])
+  cve_nums = {
+      m.lower() for m in re.findall(r"\bcve[-_]\d{4}[-_](\d{4,7})\b", payload_str, re.IGNORECASE)
+  }
+  q_tokens.update(cve_nums)
+  for m in re.findall(r"\b([A-Za-z0-9_-]{4,})\.(?:exe|dll|ps1|vbs|sh|py|jsp|php|library-ms)\b", payload_str, re.IGNORECASE):
+    q_tokens.add(m.lower())
 
-  scored: list[tuple[int, str, dict[str, Any]]] = []
+  scored: list[tuple[float, str, dict[str, Any]]] = []
   for cr in catalog_rules:
-    score = 0
+    score = 0.0
     cr_techs = set(cr.get("techniques", []))
     cr_parents = {t.split(".")[0] for t in cr_techs}
     cr_tactics = set(cr.get("tactics", []))
-    cr_tokens = set(cr.get("tokens", []))
+    cr_tokens = set(cr.get("tokens", [])) - STOPWORDS
 
     exact_t = techs & cr_techs
     parent_t = (parent_techs & cr_parents) - {t.split(".")[0] for t in exact_t}
-    score += 10 * len(exact_t)
-    score += 5 * len(parent_t)
-    score += 1 * len(tactics & cr_tactics)
-    overlap_tok = q_tokens & cr_tokens
-    score += 4 * len(overlap_tok)
+    score += 4.0 * len(exact_t)
+    score += 2.0 * len(parent_t)
+    score += 0.5 * len(tactics & cr_tactics)
 
-    if score >= 6:
-      scored.append((score, cr.get("display_name", ""), {
+    overlap_tok = q_tokens & cr_tokens
+    for tok in overlap_tok:
+      df = (token_df or {}).get(tok, 1)
+      idf = math.log((n_docs + 1) / (df + 1)) + 1.0
+      weight = 3.0 if tok in cve_nums else 1.5
+      score += weight * idf
+
+    if score >= 6.0:
+      scored.append((round(score, 2), cr.get("display_name", ""), {
           "id": cr.get("id"),
           "display_name": cr.get("display_name"),
           "owner": cr.get("owner"),
           "techniques": cr.get("techniques", []),
-          "score": score,
+          "score": round(score, 2),
           "matched_tokens": sorted(overlap_tok)[:8],
           "matched_techniques": sorted(exact_t | parent_t),
       }))
@@ -480,6 +528,11 @@ def cmd_sync(args: argparse.Namespace) -> int:
       catalog_synced_at = cat.get("remote_synced_at")
     except (OSError, json.JSONDecodeError):
       catalog_rules = []
+
+  token_df: collections.Counter[str] = collections.Counter()
+  for cr in catalog_rules:
+    for tok in set(cr.get("tokens", [])):
+      token_df[tok] += 1
 
   selected_source_ids = (
       {s.strip() for s in args.sources.split(",") if s.strip()}
@@ -690,7 +743,7 @@ def cmd_sync(args: argparse.Namespace) -> int:
     for item in candidates[:take]:
       item.pop("_sort", None)
       item["candidate_existing_rules"] = build_shortlist(
-          item, catalog_rules, shortlist_limit
+          item, catalog_rules, shortlist_limit, token_df
       )
       selected_items.append(item)
 
@@ -940,7 +993,10 @@ def cmd_check_hygiene(args: argparse.Namespace) -> int:
       dac_names.add(p.stem.lower())
 
   resource_re = re.compile(r"projects/\d+/locations/[a-z0-9-]+/instances/[0-9a-f-]+")
-  curated_id_re = re.compile(r"\bur_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b")
+  curated_id_re = re.compile(
+      r"\bur_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b",
+      re.IGNORECASE,
+  )
 
   for p in sorted(HUNTING_DIR.rglob("*")):
     if not p.is_file() or p.name.startswith("."):

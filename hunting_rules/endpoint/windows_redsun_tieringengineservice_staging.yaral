@@ -1,0 +1,36 @@
+rule windows_redsun_tieringengineservice_staging {
+  meta:
+    author = "Swachchhanda Shrawan Poudel (Nextron Systems), @unresolvedhost"
+    description = "Detects creation of TieringEngineService.exe inside a Temp directory containing an RS-GUID prefix, indicative of RedSun staging."
+    severity = "Critical"
+    category = "endpoint"
+    tactic = "TA0005"
+    technique = "T1036.005"
+    log_source = "EDR / Sysmon FILE_CREATION"
+    source_format = "sigma"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Exploits/RedSun/file_event_win_exploit_redsun_indicators.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "f2e4b7d9-5c3a-4f8b-9e1d-7a6c2b3f4e5d"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.event_type = "FILE_CREATION"
+    $e.target.file.full_path = /\\Temp\\/ nocase
+    $e.target.file.full_path = /\\RS-\{/ nocase
+    $e.target.file.full_path = /\\TieringEngineService\.exe$/ nocase
+
+  outcome:
+    $risk_score = 95
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $acting_process = $e.principal.process.file.full_path
+    $target_file_path = $e.target.file.full_path
+
+  condition:
+    $e
+}

@@ -203,7 +203,7 @@ def index_local_yaral(
           "language": "YARA_L",
           "tactics": tactics,
           "techniques": techniques,
-          "tokens": tokenize(f"{display_name} {desc}"),
+          "tokens": tokenize(display_name),
       })
   return entries
 
