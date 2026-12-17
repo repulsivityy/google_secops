@@ -1,0 +1,44 @@
+rule linux_cve_2026_31431_authencesn_modprobe {
+  meta:
+    author = "Gene Kazimiarovich"
+    description = "Detects kernel auto-loading of the authencesn crypto module via modprobe or kmod, an indicator of CVE-2026-31431 (Copy-Fail) Linux AF_ALG privilege escalation."
+    severity = "High"
+    category = "endpoint"
+    tactic = "TA0003, TA0004"
+    technique = "T1068, T1547.006"
+    log_source = "LINUX_AUDITD / LINUX_SYSMON / EDR PROCESS_LAUNCH"
+    source_format = "sigma"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Exploits/CVE-2026-31431/proc_creation_lnx_exploit_cve_2026_31431_copyfail.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "474b415a-d917-4f3b-8c62-9e1a0d5f7b48"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.event_type = "PROCESS_LAUNCH"
+    (
+      (
+        re.regex($e.target.process.file.full_path, `/kmod$`) and
+        $e.target.process.command_line = /modprobe/ and
+        $e.target.process.command_line = /crypto-authencesn\(/
+      ) or
+      (
+        re.regex($e.target.process.file.full_path, `/modprobe$`) and
+        $e.target.process.command_line = /crypto-authencesn\(/
+      )
+    )
+
+  outcome:
+    $risk_score = 80
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $target_process = $e.target.process.file.full_path
+    $command_line = $e.target.process.command_line
+
+  condition:
+    $e
+}

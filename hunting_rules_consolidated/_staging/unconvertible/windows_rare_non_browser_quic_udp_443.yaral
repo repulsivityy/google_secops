@@ -1,0 +1,43 @@
+// STAGED (unconvertible fleet-rarity hunt):
+// Upstream CQL computes fleet-wide rarity (`groupBy([ContextBaseFileName]) | Hosts <= 3`) for non-browser UDP/443 (QUIC).
+// YARA-L 2.0 time-bounded match windows cannot accurately express fleet-wide low prevalence without a baseline Data Table or UEBA;
+// run as an ad-hoc UDM Search over 7-14 days or supply an %allowed_quic_processes Reference List before promoting.
+rule windows_rare_non_browser_quic_udp_443 {
+  meta:
+    author = "Muhammad Hassoub"
+    description = "Staged placeholder for non-browser processes communicating over UDP/443 (QUIC); upstream fleet-rarity logic (Hosts <= 3) is better run as an ad-hoc UDM Search."
+    severity = "Medium"
+    category = "network"
+    tactic = "TA0011"
+    technique = "T1071.001"
+    log_source = "EDR NETWORK_CONNECTION (requires browser/app allowlist or UDM Search)"
+    source_format = "cql_markdown"
+    source_repo = "mguideit/CrowdStrike-CQL-Hunting-Leads"
+    source_file = "Leads/Command and Control/Rare-Non-Browser-Processes-Using-QUIC-on-UDP-443.md"
+    source_commit = "0615f50b0452"
+    source_rule_id = "cql:Leads/Command and Control/Rare-Non-Browser-Processes-Using-QUIC-on-UDP-443.md"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.event_type = "NETWORK_CONNECTION"
+    $e.network.ip_protocol = "UDP"
+    $e.target.port = 443
+    not $e.principal.process.file.full_path = /\\(?:chrome|msedge|firefox|brave|opera|vivaldi|teams|onedrive|svchost)\.exe$/ nocase
+    $proc = $e.principal.process.file.full_path
+
+  match:
+    $proc over 1h
+
+  outcome:
+    $risk_score = max(40)
+    $host_count = count_distinct($e.principal.hostname)
+    $conn_count = count($e.metadata.id)
+    $hostnames = array_distinct($e.principal.hostname)
+
+  condition:
+    $e and $host_count <= 3
+}

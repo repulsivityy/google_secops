@@ -1,0 +1,39 @@
+// STAGED (unconvertible / custom parser dependency):
+// Upstream Sigma requires custom auditd syscall rule (`auditctl -a always,exit -F arch=b64 -S socket -k af_alg_detect`)
+// and relies on raw syscall argument `a0 = 26` (AF_ALG), which is not normalized to a standard UDM field by default LINUX_AUDITD parsers.
+// Verify `additional.fields["a0"]` population in your parser before promoting.
+rule linux_auditd_cve_2026_31431_af_alg_socket {
+  meta:
+    author = "Gene Kazimiarovich"
+    description = "Best-effort staged rule for CVE-2026-31431 AF_ALG socket creation via custom Linux auditd SYSCALL logs (requires custom auditctl rule and a0 field extraction)."
+    severity = "High"
+    category = "endpoint"
+    tactic = "TA0004"
+    technique = "T1068"
+    log_source = "LINUX_AUDITD (custom socket syscall auditctl)"
+    source_format = "sigma"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Exploits/CVE-2026-31431/lnx_auditd_exploit_cve_2026_31431_af_alg_socket_creation.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "474b415a-8b3d-4e6a-9f12-0d5c8a7b6e94"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.log_type = "LINUX_AUDITD"
+    $e.metadata.product_event_type = "SYSCALL" nocase
+    $e.additional.fields["SYSCALL"] = "socket" nocase
+    $e.additional.fields["a0"] = "26"
+    not re.regex($e.principal.process.file.full_path, `/(?:cryptsetup|kcapi-speed|kcapi-enc|kcapi-dgst|charon|charon-systemd)$`)
+
+  outcome:
+    $risk_score = 75
+    $principal_hostname = $e.principal.hostname
+    $acting_process = $e.principal.process.file.full_path
+
+  condition:
+    $e
+}

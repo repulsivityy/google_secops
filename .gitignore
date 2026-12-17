@@ -149,3 +149,7 @@ dmypy.json
 *.pcapng
 *.raw
 *.dump
+
+# Placeholder files
+.gitkeep
+

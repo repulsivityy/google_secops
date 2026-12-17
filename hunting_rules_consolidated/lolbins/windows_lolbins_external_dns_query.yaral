@@ -1,0 +1,38 @@
+rule windows_lolbins_external_dns_query {
+  meta:
+    author = "Muhammad Hassoub"
+    description = "Detects Windows LOLBins and scripting interpreters issuing external DNS queries outside common Microsoft, Google, and certificate-validation domains."
+    severity = "Medium"
+    category = "lolbins"
+    tactic = "TA0011"
+    technique = "T1071.004"
+    log_source = "EDR / WINDOWS_SYSMON (Event ID 22) NETWORK_DNS"
+    source_format = "cql_markdown"
+    source_repo = "mguideit/CrowdStrike-CQL-Hunting-Leads"
+    source_file = "Leads/Command and Control/LOLBins-DNS.md"
+    source_commit = "0615f50b0452"
+    source_rule_id = "cql:Leads/Command and Control/LOLBins-DNS.md"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.event_type = "NETWORK_DNS"
+    $e.principal.process.file.full_path = /\\(?:powershell|pwsh|certutil|bitsadmin|mshta|wmic|regsvr32|msiexec|cmd|cscript|wscript|sc|net|ftp|tftp|curl|wget|sftp)\.exe$/ nocase
+    $e.network.dns.questions.name = /\./
+    // Baseline benign domains from upstream CQL; move to a Reference List before enabling alerting
+    not $e.network.dns.questions.name = /(?:^|\.)(?:microsoft\.com|arpa|digicert\.com|azureedge\.net|local|aka\.ms|outlook\.com|office365\.com|microsoftonline\.com|bing\.com|sectigo\.com|azure\.com|akamai\.net|live\.com|office\.com|googleapis\.com|msedge\.net|windows\.net|windows\.com|google\.com|globalsign\.com|ocsp\.[^.]+)$/ nocase
+    not $e.network.dns.questions.name = /^(?:10|172|192)\./
+
+  outcome:
+    $risk_score = 45
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $acting_process = $e.principal.process.file.full_path
+    $dns_queries = array_distinct($e.network.dns.questions.name)
+
+  condition:
+    $e
+}

@@ -1,0 +1,41 @@
+rule windows_redsun_named_pipe_creation {
+  meta:
+    author = "Swachchhanda Shrawan Poudel (Nextron Systems), @unresolvedhost"
+    description = "Detects creation of the hardcoded REDSUN named pipe used for component synchronization by the RedSun Cloud Files API privilege escalation exploit."
+    severity = "Critical"
+    category = "endpoint"
+    tactic = "TA0004, TA0005"
+    technique = "T1055, T1685"
+    log_source = "WINDOWS_SYSMON (Event ID 17 PipeEvent) / EDR"
+    source_format = "sigma"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Exploits/RedSun/pipe_created_win_exploit_redsun_named_pipe.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "9b4e7c2a-3f6d-4a8b-b5e9-1c7d3f2e6a4b"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    (
+      $e.metadata.event_type = "RESOURCE_CREATION" or
+      $e.metadata.event_type = "FILE_CREATION" or
+      $e.metadata.event_type = "GENERIC_EVENT"
+    )
+    (
+      $e.target.file.full_path = /\\REDSUN$/ nocase or
+      $e.target.resource.name = /\\REDSUN$/ nocase
+    )
+
+  outcome:
+    $risk_score = 95
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $acting_process = $e.principal.process.file.full_path
+    $target_pipe = strings.coalesce($e.target.file.full_path, $e.target.resource.name)
+
+  condition:
+    $e
+}

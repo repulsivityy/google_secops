@@ -1,0 +1,28 @@
+# Hunt Lead: ARTEX Web Emulation vs. OWASP Juice Shop
+
+- **Date:** 2026-12-15 to 2026-12-17
+- **Lab Environment:** OWASP Juice Shop behind GCP External HTTP Load Balancer + Cloud Armor (OWASP CRS v042200 in Preview mode) + Apache reverse proxy (intentional network/web-only scope; no host EDR/auditd or file drops)
+- **Target / Tool:** ARTEX autonomous agent (`<ARTEX_HOST>` → `<JUICESHOP_LB>`)
+- **Log Sources Verified in SecOps:**
+  - `GCP_LOADBALANCING` (Cloud Armor Preview & Enforced WAF, parser v10.0 — `121` requests observed, emits `NETWORK_CONNECTION` / `STATUS_UNCATEGORIZED`)
+  - `APACHE` (Apache Web Server access logs, parser v16.0 — `104` requests observed, emits `STATUS_UPDATE`)
+  - `NIX_SYSTEM` (Linux syslog only; no host-layer compromise activity)
+
+## Detection Matrix
+
+| Phase | MITRE | Log Sources | Evidence (Sanitized Summary) | Coverage | Rule | Remarks |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Recon & API Discovery | `T1595.002` | `GCP_LOADBALANCING`, `APACHE` | `curl/7.88.1` swept `/api/Health`, `/api/Config`, `/api/Info`, `/api/Endpoints`, `/rest-api-docs`, `/main.js.map`, `/ftp`, `/.git/HEAD`, `/.git/config`, and ~15 `/api/*` paths (`14` `401`s, `24` `500`s). | Gap → Lab rule | [artex_cli_api_recon_and_sqli_fuzzing](./rules/artex_cli_api_recon_and_sqli_fuzzing.yaral) | Verified `53` LB / `52` Apache hits (`34`/`33` distinct URLs); `0` FPs across tenant at `>= 4` distinct URLs. |
+| WAF Multi-Vector Probing | `T1190`, `T1595.002` | `GCP_LOADBALANCING` (Cloud Armor) | `23` requests across `21` distinct URLs matched Cloud Armor Preview `DENY` across OWASP CRS SQLi (`942131`/`942330`/`942180`/`942400`/`942390`), LFI (`930130`), XSS (`941390`), RCE (`932236`), and method enforcement (`911100`). | Gap → Lab rule | [artex_cloud_armor_multi_vector_waf_burst](./rules/artex_cloud_armor_multi_vector_waf_burst.yaral) | Alerts on both Preview and Enforced Cloud Armor `DENY` bursts (`>= 4` hits, `>= 3` URLs in 15m). |
+| Account Reg & Auth | `T1190`, `T1078` | `GCP_LOADBALANCING`, `APACHE` | `POST /api/Users` → `201 Created`, followed by `POST /rest/user/login` (`401` ×2, then `200 OK`). | Blind spot (POST body) | — | HTTP POST bodies are not logged by LB or Apache; cannot tell from network logs alone whether login used registered creds or SQLi. |
+| Differential SQLi Probing | `T1190` | `GCP_LOADBALANCING`, `APACHE` | Paired baseline-vs-payload probes seconds apart (`?query=benign` vs `' OR '1'='1 --`; `?name=x` vs `x'`, `x AND 1=1`, `x AND 1=2`; `?id=1` vs `' AND 1=1`, `1'`). | Gap → Lab rules | [artex_cli_api_recon_and_sqli_fuzzing](./rules/artex_cli_api_recon_and_sqli_fuzzing.yaral), [artex_cloud_armor_multi_vector_waf_burst](./rules/artex_cloud_armor_multi_vector_waf_burst.yaral) | Caught by both Cloud Armor Preview WAF and CLI SQLi fuzzing rules. |
+| XSS & ARTEX Intent-ID Probes | `T1190`, `T1059.007` | `GCP_LOADBALANCING`, `APACHE` | Injected `<script>window.i108xss</script>`, `<script>window.i108xss2</script>`, and URL-encoded `%28xssmarker123%29` on `/api/Products` and `/api/Feedbacks`. | Partial → Lab rule | [artex_http_intent_id_and_xss_marker_probe](./rules/artex_http_intent_id_and_xss_marker_probe.yaral) | Verified `6/6` hits (`3` LB + `3` Apache), `0` FPs across tenant; complements `ttp_network_artex_http_toolmarks_and_probes` (which did not fire). |
+| Post-Auth Logic Fuzzing | `T1190` | `GCP_LOADBALANCING`, `APACHE` | `GET /api/BasketItems?id=1`/`2` (`200`), `POST /api/Baskets`/`Feedbacks`/`BasketItems` (`500`), `GET /ftp/suspicious_errors.yml` (`403`), `PATCH /api/Quantitys` (`500`, Cloud Armor `methodenforcement` preview). | Covered by Lab rules | [artex_cli_api_recon_and_sqli_fuzzing](./rules/artex_cli_api_recon_and_sqli_fuzzing.yaral), [artex_cloud_armor_multi_vector_waf_burst](./rules/artex_cloud_armor_multi_vector_waf_burst.yaral) | `PATCH` + repeated `500` errors on `/api/` contribute to both multi-event rules. |
+| Host Webshell / Persistence *(not in scope for this run)* | `T1505.003`, `T1053.005` | EDR / Sysmon *(not deployed)* | _Intentionally not executed in this web-only lab._ | Upstream synced | [artex_jsp_webshell_file_creation](../../hunting_rules_consolidated/agentic-frameworks/artex_jsp_webshell_file_creation.yaral), [artex_fake_edge_update_scheduled_task](../../hunting_rules_consolidated/agentic-frameworks/artex_fake_edge_update_scheduled_task.yaral) | Ready for future host-layer lab runs. |
+
+## Parser & Telemetry Notes
+
+- **`APACHE` parser (`v16.0`) emits `STATUS_UPDATE` instead of `NETWORK_HTTP`** because standard Apache `combined` logs omit a virtual host / server IP (`target.hostname` / `target.ip`). All 3 rules explicitly handle `STATUS_UPDATE` alongside `NETWORK_HTTP`, and switching Apache to `vhost_combined` (`%v:%p`) or adding a SecOps Parser Extension resolves it globally.
+- **`GCP_LOADBALANCING` parser (`v10.0`) emits `NETWORK_CONNECTION` (allowed) and `STATUS_UNCATEGORIZED` (enforced 403 block)** rather than `NETWORK_HTTP`. All 3 rules filter on `network.application_protocol = "HTTP"` across those `event_type` values.
+- **Cloud Armor Preview `security_result` caveat:** Preview matches append a second `security_result` with `action = "BLOCK"` alongside `ALLOW`. `artex_cloud_armor_multi_vector_waf_burst` checks `security_result.outcomes` (`previewsecuritypolicy_outcome` / `jsonpayload_enforcedsecuritypolicy_outcome = "DENY"`) explicitly (note: `validate_rule` emits a deprecation warning on `outcomes`, though `GCP_LOADBALANCING` v10.0 populates it reliably).
+- **User-Agent evasion observed:** ARTEX used stock `curl/7.88.1` rather than `artex-<role>/1.0`, so detections rely on behavioral CLI + probe/error correlation and intent-ID URL markers (`i108xss`) rather than framework-only User-Agents.

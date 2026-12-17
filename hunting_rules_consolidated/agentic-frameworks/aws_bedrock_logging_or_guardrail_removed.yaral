@@ -1,0 +1,39 @@
+rule aws_bedrock_logging_or_guardrail_removed {
+  meta:
+    author = "ThreatDefence"
+    description = "Detects AWS CloudTrail deletion of Amazon Bedrock model invocation logging or a guardrail, a defense-evasion step observed in LLMjacking intrusions."
+    severity = "High"
+    category = "agentic-frameworks"
+    tactic = "TA0005"
+    technique = "T1685.002"
+    log_source = "AWS_CLOUDTRAIL"
+    source_format = "sigma"
+    source_repo = "ThreatDefence/agentic-attack-detections"
+    source_file = "behaviors/sigma/cloud/aws/aws_bedrock_invocation_logging_or_guardrail_removed.yml"
+    source_commit = "e442c326c34e"
+    source_rule_id = "5bb40737-df01-5d9a-a0e5-93661af8260a"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "partial"
+    related_curated_rules = "ttp_aws_guardduty_defenseevasion_iamuser_bedrockloggingdisabled"
+
+  events:
+    $e.metadata.log_type = "AWS_CLOUDTRAIL"
+    $e.target.application = "bedrock.amazonaws.com" nocase
+    (
+      $e.metadata.product_event_type = "DeleteModelInvocationLoggingConfiguration" or
+      $e.metadata.product_event_type = "DeleteGuardrail"
+    )
+
+  outcome:
+    $risk_score = 80
+    $principal_user = $e.principal.user.userid
+    $principal_ips = array_distinct($e.principal.ip)
+    $event_name = $e.metadata.product_event_type
+    $target_resource = $e.target.resource.name
+    $user_agent = $e.network.http.user_agent
+
+  condition:
+    $e
+}

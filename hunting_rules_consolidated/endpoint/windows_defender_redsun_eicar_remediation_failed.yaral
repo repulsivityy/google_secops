@@ -1,0 +1,51 @@
+rule windows_defender_redsun_eicar_remediation_failed {
+  meta:
+    author = "Swachchhanda Shrawan Poudel (Nextron Systems)"
+    description = "Detects Windows Defender Event ID 1119 (Remediation Action Failed) referencing TieringEngineService.exe flagged as EICAR_Test_File or RedSun.exe."
+    severity = "Critical"
+    category = "endpoint"
+    tactic = "TA0004, TA0005"
+    technique = "T1036.005, T1055, T1685"
+    log_source = "WINDOWS_DEFENDER_AV / WINEVTLOG (Event ID 1119)"
+    source_format = "sigma"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Exploits/RedSun/win_defender_exploit_redsun_tiering_engine_detected_as_eicar.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "a7c3e5f2-8b1d-4e9a-b6c2-3d7f5e8a9b4c"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    (
+      $e.metadata.log_type = "WINDOWS_DEFENDER_AV" or
+      $e.metadata.log_type = "WINEVTLOG"
+    )
+    (
+      $e.metadata.product_event_type = "1119" or
+      $e.metadata.product_event_type = "MALWAREPROTECTION_STATE_MALWARE_ACTION_CRITICALLY_FAILED"
+    )
+    (
+      (
+        $e.target.file.full_path = /\\TieringEngineService\.exe$/ nocase and
+        (
+          $e.security_result.summary = /EICAR_Test_File$/ nocase or
+          $e.security_result.threat_name = /EICAR_Test_File$/ nocase
+        )
+      ) or
+      $e.target.process.file.full_path = /\\RedSun\.exe$/ nocase or
+      $e.principal.process.file.full_path = /\\RedSun\.exe$/ nocase
+    )
+
+  outcome:
+    $risk_score = 95
+    $principal_hostname = $e.principal.hostname
+    $target_file_path = $e.target.file.full_path
+    $threat_summaries = array_distinct($e.security_result.summary)
+    $threat_names = array_distinct($e.security_result.threat_name)
+
+  condition:
+    $e
+}

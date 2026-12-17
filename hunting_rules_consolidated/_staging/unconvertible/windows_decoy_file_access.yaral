@@ -1,0 +1,41 @@
+// STAGED (unconvertible without environment-specific canary deployment):
+// Upstream CQL hunts for access to environment-planted decoy files (e.g., ZZZZZ*.doc, XORXOR*.doc)
+// via CrowdStrike FileOpenInfo/RansomwareOpenFile joined to ProcessRollup2.
+// Deploy actual canary files and replace the filename regex with a Reference List before promoting.
+rule windows_decoy_file_access {
+  meta:
+    author = "Muhammad Hassoub"
+    description = "Staged template detecting non-Defender processes opening planted decoy documents (ZZZZZ*.doc, XORXOR*.doc); requires deployed canary files before enabling."
+    severity = "Medium"
+    category = "endpoint"
+    tactic = "TA0009"
+    technique = "T1005"
+    log_source = "EDR FILE_OPEN / FILE_READ (requires canary decoy deployment)"
+    source_format = "cql_markdown"
+    source_repo = "mguideit/CrowdStrike-CQL-Hunting-Leads"
+    source_file = "Leads/Collection/Decoy-File-Access.md"
+    source_commit = "0615f50b0452"
+    source_rule_id = "cql:Leads/Collection/Decoy-File-Access.md"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    (
+      $e.metadata.event_type = "FILE_OPEN" or
+      $e.metadata.event_type = "FILE_READ"
+    )
+    $e.target.file.full_path = /\\(?:ZZZZZ|XORXOR).+\.docx?$/ nocase
+    not $e.principal.process.file.full_path = /\\(?:MsMpEng|MsSense)\.exe$/ nocase
+
+  outcome:
+    $risk_score = 70
+    $principal_hostname = $e.principal.hostname
+    $acting_process = $e.principal.process.file.full_path
+    $target_file_path = $e.target.file.full_path
+
+  condition:
+    $e
+}

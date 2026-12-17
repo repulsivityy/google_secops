@@ -1,0 +1,35 @@
+rule windows_cve_2026_33829_snipping_tool_uri {
+  meta:
+    author = "Samir Bousseaden, Swachchhanda Shrawan Poudel (Nextron Systems)"
+    description = "Detects SnippingTool.exe invoked with a remote UNC or HTTP filePath parameter via the ms-screensketch URI handler (potential CVE-2026-33829 NTLM hash disclosure)."
+    severity = "High"
+    category = "endpoint"
+    tactic = "TA0006"
+    technique = "T1187"
+    log_source = "WINEVTLOG / EDR PROCESS_LAUNCH"
+    source_format = "sigma"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Exploits/CVE-2026-33829/proc_creation_win_exploit_cve_2026_33829.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "7c3a5b1d-9e2f-4a8c-b5d7-1e0f3c6a9b2d"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.event_type = "PROCESS_LAUNCH"
+    $e.target.process.file.full_path = /\\SnippingTool\.exe$/ nocase
+    $e.target.process.command_line = /ms-screensketch:edit\?&filePath=(?:\\\\|%%?5C|http)/ nocase
+
+  outcome:
+    $risk_score = 80
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $parent_process = $e.principal.process.file.full_path
+    $command_line = $e.target.process.command_line
+
+  condition:
+    $e
+}
