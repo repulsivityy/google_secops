@@ -1,0 +1,31 @@
+// Rename to <rule_name>.yaral when ready (stem must match `rule <rule_name>`).
+rule lab_example_rule_name {
+  meta:
+    author = "dominicchua"
+    description = "<what the rule detects>"
+    severity = "Medium"
+    category = "hunt_leads"
+    tactic = "TA0002"
+    technique = "T1059"
+    log_source = "<e.g., EDR / Sysmon PROCESS_LAUNCH>"
+    source_format = "lab"
+    lab_env = "<generic env, e.g., win11-sysmon15>"
+    test_method = "<e.g., Atomic Red Team / manual PoC>"
+    tested_date = "YYYY-MM-DD"
+    test_result = "true_positive"
+    status = "draft"
+    validated = "false"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.event_type = "PROCESS_LAUNCH"
+    // Add predicates here
+
+  outcome:
+    $risk_score = 50
+    $principal_hostname = $e.principal.hostname
+
+  condition:
+    $e
+}

@@ -1,0 +1,171 @@
+# Declarative upstream source registry for the Google SecOps hunting rules pipeline.
+# Never put tenant IDs, project IDs, or secrets in this file.
+# Runtime tenant defaults are loaded from `defaults.tenant_config`.
+
+version: 1
+
+defaults:
+  max_review_per_run: 20
+  cache_dir: "~/.cache/secops-hunting-pipeline"
+  tenant_config: "~/.gemini/config/rules/secops_tenant.md"
+  rolling_branch: "auto/hunting-rules-sync"
+  base_branch: "origin/main"
+  catalog_max_age_hours: 24
+  shortlist_limit: 6
+  # Deterministic first-match folder precedence for new rules.
+  # Once a rule is placed, its `dest_path` is pinned in state.json so it never bounces.
+  category_precedence:
+    - agentic-frameworks
+    - identity
+    - cloud
+    - network
+    - web
+    - lolbins
+    - endpoint
+  staging_dirs:
+    - failed-validation
+    - unverified
+    - conflicts
+    - unconvertible
+
+sources:
+  - id: threatdefence_agentic
+    enabled: true
+    type: git
+    url: "https://github.com/ThreatDefence/agentic-attack-detections.git"
+    branch: "main"
+    repo_cache_key: "threatdefence_agentic"
+    precedence: 1
+    mode: backlog
+    max_new_per_run: 10
+    max_review_per_run: 10
+    license: "MIT"
+    attribution: "ThreatDefence Pty Ltd and contributors"
+    format: sigma
+    include_globs:
+      - "frameworks/*/sigma/**/*.yml"
+      - "frameworks/*/sigma/**/*.yaml"
+      - "behaviors/sigma/**/*.yml"
+      - "behaviors/sigma/**/*.yaml"
+      - "general/sigma/**/*.yml"
+      - "general/sigma/**/*.yaml"
+    exclude_globs:
+      - "**/correlations/**"
+      - "generated/**"
+      - "tests/**"
+      - "feeds/**"
+      - "decoys/**"
+      - "retired/**"
+      - "lab/**"
+      - "tools/**"
+      - "deploy/**"
+      - "exposure/**"
+      - "docs/**"
+      - "waf/**"
+      - "iocs/**"
+      - "**/README.md"
+    filters:
+      # All active Sigma rules in this repo are tagged status: experimental.
+      status: [experimental, test, stable]
+      level: [critical, high]
+    default_category: agentic-frameworks
+    category_overrides:
+      - prefix: "general/"
+        category: auto
+
+  - id: sigmahq_emerging
+    enabled: true
+    type: git
+    url: "https://github.com/SigmaHQ/sigma.git"
+    branch: "master"
+    repo_cache_key: "sigmahq_sigma"
+    precedence: 2
+    mode: backlog
+    max_new_per_run: 5
+    max_review_per_run: 6
+    license: "DRL-1.1"
+    attribution: "SigmaHQ contributors"
+    format: sigma
+    include_globs:
+      - "rules-emerging-threats/2025/**/*.yml"
+      - "rules-emerging-threats/2026/**/*.yml"
+    exclude_globs:
+      - "**/README.md"
+    filters:
+      # Nearly all 2025-2026 emerging threat rules are status: experimental.
+      status: [experimental, test, stable]
+      level: [critical, high]
+    default_category: auto
+
+  - id: sigmahq_core
+    enabled: true
+    type: git
+    url: "https://github.com/SigmaHQ/sigma.git"
+    branch: "master"
+    repo_cache_key: "sigmahq_sigma"
+    precedence: 3
+    # Seeds baseline_state.json at HEAD on first run; only converts newly added/modified rules after.
+    mode: delta_only
+    max_new_per_run: 5
+    max_review_per_run: 5
+    license: "DRL-1.1"
+    attribution: "SigmaHQ contributors"
+    format: sigma
+    include_globs:
+      - "rules/**/*.yml"
+    exclude_globs:
+      - "**/README.md"
+    filters:
+      status: [stable, test]
+      level: [critical, high]
+    default_category: auto
+
+  - id: sigmahq_threat_hunting
+    enabled: true
+    type: git
+    url: "https://github.com/SigmaHQ/sigma.git"
+    branch: "master"
+    repo_cache_key: "sigmahq_sigma"
+    precedence: 4
+    mode: delta_only
+    max_new_per_run: 3
+    max_review_per_run: 4
+    license: "DRL-1.1"
+    attribution: "SigmaHQ contributors"
+    format: sigma
+    include_globs:
+      - "rules-threat-hunting/**/*.yml"
+    exclude_globs:
+      - "**/README.md"
+    filters:
+      status: [stable, test, experimental]
+      level: [critical, high, medium]
+    default_category: auto
+
+  - id: crowdstrike_cql
+    enabled: true
+    type: git
+    url: "https://github.com/mguideit/CrowdStrike-CQL-Hunting-Leads.git"
+    branch: "main"
+    repo_cache_key: "crowdstrike_cql"
+    precedence: 5
+    mode: backlog
+    max_new_per_run: 5
+    max_review_per_run: 6
+    license: "MIT"
+    attribution: "Muhammad Hassoub"
+    format: cql_markdown
+    include_globs:
+      - "Leads/**/*.md"
+    exclude_globs:
+      - "**/LEAD_TEMPLATE.md"
+      - "**/README.md"
+    default_severity: "Medium"
+    default_category: auto
+
+# Optional ad-hoc threat reports / URLs (uncomment to ingest on the next run):
+# adhoc_urls:
+#   - id: "example_cve_2026_0000"
+#     url: "https://example.com/advisory"
+#     title: "Example Threat Report"
+#     default_category: auto
