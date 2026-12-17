@@ -142,3 +142,10 @@ dmypy.json
 
 # Google docs related
 *.gdoc
+
+# Raw lab captures / telemetry dumps (never commit unredacted captures)
+*.evtx
+*.pcap
+*.pcapng
+*.raw
+*.dump

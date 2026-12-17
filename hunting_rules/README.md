@@ -11,6 +11,7 @@ Curated, vendor-neutral **YARA-L 2.0** hunting rules synced incrementally from e
 - `baseline_state.json` — Compact initial-seed file hashes for `delta_only` sources (keeps `state.json` easy to review in diffs).
 - `_index.md` — Auto-generated matrix of imported rules by category, severity, MITRE ATT&CK technique, coverage status, and source.
 - `_runs/YYYY-MM-DD.md` — Per-run agentic detection engineering review brief (counts, deduplication verdicts, analyst notes, tuning/enabling recommendations).
+- `hunt_leads/` — Empirical lab emulations & purple-team reports (`<slug>/README.md` detection matrix, co-located `./rules/`, and optional sanitized `./samples/`).
 - `_staging/` — Rules needing manual attention:
   - `failed-validation/` — Failed YARA-L validation after retries.
   - `unverified/` — Could not validate or verify coverage (e.g., expired ADC).

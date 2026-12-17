@@ -488,7 +488,7 @@ def collect_existing_rule_names() -> list[str]:
     if not root.is_dir():
       continue
     for p in root.rglob("*.yaral"):
-      if "_staging" in p.parts:
+      if "_staging" in p.parts or "_template" in p.parts:
         continue
       names.add(p.stem.lower())
       try:
@@ -851,6 +851,7 @@ def cmd_reindex(args: argparse.Namespace) -> int:
   state = load_json(STATE_FILE, {"rules": {}})
 
   active_rows: list[dict[str, str]] = []
+  hunt_lead_rows: list[dict[str, str]] = []
   staged_rows: list[dict[str, str]] = []
   cat_counts: collections.Counter[str] = collections.Counter()
   sev_counts: collections.Counter[str] = collections.Counter()
@@ -858,6 +859,8 @@ def cmd_reindex(args: argparse.Namespace) -> int:
   src_counts: collections.Counter[str] = collections.Counter()
 
   for p in sorted(HUNTING_DIR.rglob("*.yaral")):
+    if "_template" in p.parts:
+      continue
     rel = p.relative_to(HUNTING_DIR).as_posix()
     text = p.read_text(encoding="utf-8", errors="replace")
     m_name = RULE_NAME_RE.search(text)
@@ -878,6 +881,8 @@ def cmd_reindex(args: argparse.Namespace) -> int:
     }
     if rel.startswith("_staging/"):
       staged_rows.append(row)
+    elif rel.startswith("hunt_leads/"):
+      hunt_lead_rows.append(row)
     else:
       active_rows.append(row)
       cat_counts[rel.split("/")[0]] += 1
@@ -899,7 +904,8 @@ def cmd_reindex(args: argparse.Namespace) -> int:
       "",
       "## Summary",
       "",
-      f"- **Active hunting rules:** {len(active_rows)}",
+      f"- **Active synced hunting rules:** {len(active_rows)}",
+      f"- **Hunt lead / lab rules:** {len(hunt_lead_rows)}",
       f"- **Staged rules (needs review):** {len(staged_rows)}",
       f"- **Skipped (covered by curated/custom):** {skipped_covered}",
       f"- **Skipped (low value):** {skipped_low}",
@@ -944,6 +950,19 @@ def cmd_reindex(args: argparse.Namespace) -> int:
     lines.append("_No active hunting rules imported yet._")
     lines.append("")
 
+  if hunt_lead_rows:
+    lines.append("## Hunt Lead / Lab Rules (`hunt_leads/`)")
+    lines.append("")
+    lines.append("| Rule | Hunt Lead | Severity | Technique | Coverage | Validated |")
+    lines.append("| :--- | :--- | :--- | :--- | :--- | :--- |")
+    for r in hunt_lead_rows:
+      lead = r["rel"].split("/")[1] if "/" in r["rel"] else ""
+      lines.append(
+          f"| [`{r['rule_name']}`]({r['rel']}) | [`{lead}`](hunt_leads/{lead}/README.md) | "
+          f"{r['severity']} | {r['technique']} | {r['coverage']} | {r['validated']} |"
+      )
+    lines.append("")
+
   if staged_rows:
     lines.append("## Staged Rules (`_staging/`)")
     lines.append("")
@@ -961,6 +980,7 @@ def cmd_reindex(args: argparse.Namespace) -> int:
     INDEX_FILE.write_text("\n".join(lines), encoding="utf-8")
   print(json.dumps({
       "active_rules": len(active_rows),
+      "hunt_lead_rules": len(hunt_lead_rows),
       "staged_rules": len(staged_rows),
       "skipped_covered": skipped_covered,
       "index_path": str(INDEX_FILE),
@@ -1014,7 +1034,7 @@ def cmd_check_hygiene(args: argparse.Namespace) -> int:
     if curated_id_re.search(text):
       errors.append(f"{rel}: contains raw curated rule UUID (use displayName instead)")
 
-    if p.suffix == ".yaral" and not rel.startswith("_staging/"):
+    if p.suffix == ".yaral" and not rel.startswith("_staging/") and "_template" not in p.parts:
       m = RULE_NAME_RE.search(text)
       if not m:
         errors.append(f"{rel}: missing 'rule <name> {{' declaration")

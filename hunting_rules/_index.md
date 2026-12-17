@@ -1,10 +1,11 @@
 # Hunting Rules Index
 
-_Auto-generated on 2026-12-17T10:22:58Z by `scripts/sync_sources.py reindex`._
+_Auto-generated on 2026-12-17T12:21:07Z by `scripts/sync_sources.py reindex`._
 
 ## Summary
 
-- **Active hunting rules:** 5
+- **Active synced hunting rules:** 5
+- **Hunt lead / lab rules:** 0
 - **Staged rules (needs review):** 0
 - **Skipped (covered by curated/custom):** 0
 - **Skipped (low value):** 0

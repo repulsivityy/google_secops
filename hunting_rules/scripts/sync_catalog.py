@@ -173,7 +173,7 @@ def index_local_yaral(
     if not root.is_dir():
       continue
     for path in sorted(root.rglob("*.yaral")):
-      if "_staging" in path.parts:
+      if "_staging" in path.parts or "_template" in path.parts:
         continue
       try:
         text = path.read_text(encoding="utf-8", errors="replace")
