@@ -1,0 +1,83 @@
+rule artex_cli_api_recon_and_sqli_fuzzing {
+  meta:
+    author = "dominicchua"
+    description = "Detects scripted CLI HTTP clients (e.g., curl) conducting API enumeration, .git exposure checks, and SQLi/XSS fuzzing across GCP Load Balancing (Cloud Armor) and Apache logs."
+    severity = "Medium"
+    category = "hunt_leads"
+    tactic = "TA0043, TA0001"
+    technique = "T1595.002, T1190"
+    log_source = "GCP_LOADBALANCING (Cloud Armor) / APACHE"
+    source_format = "lab"
+    lab_env = "gcp-external-lb-cloud-armor-apache-juiceshop"
+    test_method = "ARTEX autonomous web assessment against OWASP Juice Shop"
+    tested_date = "2026-12-17"
+    test_result = "true_positive"
+    status = "validated"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    (
+      $e.metadata.log_type = "GCP_LOADBALANCING" or
+      $e.metadata.log_type = "APACHE"
+    )
+    // Default parsers emit STATUS_UPDATE (APACHE) and NETWORK_CONNECTION / STATUS_UNCATEGORIZED (GCP_LOADBALANCING)
+    (
+      $e.metadata.event_type = "NETWORK_HTTP" or
+      $e.metadata.event_type = "NETWORK_CONNECTION" or
+      $e.metadata.event_type = "STATUS_UPDATE" or
+      $e.metadata.event_type = "STATUS_UNCATEGORIZED"
+    )
+    $e.network.application_protocol = "HTTP"
+    re.regex(
+      $e.network.http.user_agent,
+      `(?:^|\s)(?:curl/|python-requests|python-httpx|aiohttp|go-http-client|sqlmap|nuclei|artex-)`
+    ) nocase
+    (
+      re.regex(
+        $e.target.url,
+        `(?:/\.git/(?:HEAD|config)|(?:%27|')(?:%20|\s)*(?:or|and)(?:%20|\s)|(?:%20|\s)(?:or|and)(?:%20|\s)+1(?:=|%3d)[12]|(?:<|%3c)script|\bonerror(?:=|%3d))`
+      ) nocase or
+      (
+        re.regex($e.target.url, `/(?:api|rest)/`) nocase and
+        (
+          $e.network.http.response_code = 401 or
+          $e.network.http.response_code = 500
+        )
+      )
+    )
+    $src_ip = $e.principal.ip
+
+  match:
+    $src_ip over 15m
+
+  outcome:
+    $risk_score = max(65)
+    $log_types = array_distinct($e.metadata.log_type)
+    $event_count = count($e.metadata.id)
+    $distinct_url_count = count_distinct($e.target.url)
+    $probe_hit_count = sum(
+      if(
+        re.regex(
+          $e.target.url,
+          `(?:/\.git/(?:HEAD|config)|(?:%27|')(?:%20|\s)*(?:or|and)(?:%20|\s)|(?:%20|\s)(?:or|and)(?:%20|\s)+1(?:=|%3d)[12]|(?:<|%3c)script|\bonerror(?:=|%3d))`
+        ) nocase,
+        1,
+        0
+      )
+    )
+    $api_error_count = sum(
+      if(
+        $e.network.http.response_code = 401 or
+        $e.network.http.response_code = 500,
+        1,
+        0
+      )
+    )
+    $user_agents = array_distinct($e.network.http.user_agent)
+    $target_urls = array_distinct($e.target.url)
+
+  condition:
+    $e and $distinct_url_count >= 4 and ($probe_hit_count >= 2 or $api_error_count >= 3)
+}

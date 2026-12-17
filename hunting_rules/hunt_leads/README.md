@@ -24,4 +24,4 @@ The daily automation checks `git status --porcelain` across the repo before swit
 
 | Hunt Lead | Target / Tool | Status |
 | :--- | :--- | :--- |
-| [artex](artex/README.md) | ARTEX agentic framework | Starter / draft |
+| [artex](artex/README.md) | ARTEX agentic framework (vs. OWASP Juice Shop) | Active (3 lab rules validated) |

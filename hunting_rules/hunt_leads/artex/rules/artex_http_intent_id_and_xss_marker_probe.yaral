@@ -1,0 +1,46 @@
+rule artex_http_intent_id_and_xss_marker_probe {
+  meta:
+    author = "dominicchua"
+    description = "Detects ARTEX intent-ID web probes (e.g., window.i108xss, i108xss2) and synthetic XSS marker payloads in GCP Cloud Armor / Load Balancing and Apache HTTP logs."
+    severity = "High"
+    category = "hunt_leads"
+    tactic = "TA0001, TA0002"
+    technique = "T1190, T1059.007"
+    log_source = "GCP_LOADBALANCING (Cloud Armor) / APACHE"
+    source_format = "lab"
+    lab_env = "gcp-external-lb-cloud-armor-apache-juiceshop"
+    test_method = "ARTEX autonomous web assessment against OWASP Juice Shop"
+    tested_date = "2026-12-17"
+    test_result = "true_positive"
+    status = "validated"
+    validated = "true"
+    coverage_status = "partial"
+    related_curated_rules = "ttp_network_artex_http_toolmarks_and_probes"
+
+  events:
+    (
+      $e.metadata.log_type = "GCP_LOADBALANCING" or
+      $e.metadata.log_type = "APACHE"
+    )
+    // Default parsers emit STATUS_UPDATE (APACHE) and NETWORK_CONNECTION / STATUS_UNCATEGORIZED (GCP_LOADBALANCING)
+    (
+      $e.metadata.event_type = "NETWORK_HTTP" or
+      $e.metadata.event_type = "NETWORK_CONNECTION" or
+      $e.metadata.event_type = "STATUS_UPDATE" or
+      $e.metadata.event_type = "STATUS_UNCATEGORIZED"
+    )
+    $e.network.application_protocol = "HTTP"
+    $e.target.url = /(?:window\.i\d{2,6}(?:xss|sqli|rce|ssrf|probe)\d*|xssmarker\d*|\bartex[-_]?(?:probe|i\d{2,6})\b)/ nocase
+
+  outcome:
+    $risk_score = 80
+    $log_type = $e.metadata.log_type
+    $principal_ips = array_distinct($e.principal.ip)
+    $target_url = $e.target.url
+    $http_method = $e.network.http.method
+    $http_user_agent = $e.network.http.user_agent
+    $response_code = $e.network.http.response_code
+
+  condition:
+    $e
+}
