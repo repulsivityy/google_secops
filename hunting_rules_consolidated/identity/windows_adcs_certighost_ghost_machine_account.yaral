@@ -7,7 +7,6 @@ rule windows_adcs_certighost_ghost_machine_account {
     tactic = "TA0003, TA0004, TA0006"
     technique = "T1136.002, T1649"
     log_source = "WINEVTLOG Security (Event 4741)"
-    source_format = "sigma"
     source_repo = "SigmaHQ/sigma"
     source_file = "rules-emerging-threats/2026/Exploits/CVE-2026-54121/win_security_adcs_certighost_ghost_machine_account_creation.yml"
     source_commit = "f4a212d3de9f"

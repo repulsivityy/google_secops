@@ -7,7 +7,6 @@ rule windows_lolbins_external_dns_query {
     tactic = "TA0011"
     technique = "T1071.004"
     log_source = "EDR / WINDOWS_SYSMON (Event ID 22) NETWORK_DNS"
-    source_format = "cql_markdown"
     source_repo = "mguideit/CrowdStrike-CQL-Hunting-Leads"
     source_file = "Leads/Command and Control/LOLBins-DNS.md"
     source_commit = "0615f50b0452"

@@ -1,0 +1,36 @@
+rule windows_lynx_ransomware_cli_execution {
+  meta:
+    author = "Swarup-Ingale"
+    description = "Detects command-line arguments (--mode fast --noprint) characteristic of Lynx ransomware execution on Windows endpoints."
+    severity = "High"
+    category = "endpoint"
+    tactic = "TA0040"
+    technique = "T1486"
+    log_source = "Windows EDR / Sysmon / WINEVTLOG PROCESS_LAUNCH"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Malware/Lynx-Ransomware/proc_creation_win_malware_lynx.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "a30c7711-1b6d-49eb-9925-a4b2c0e9f039"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.event_type = "PROCESS_LAUNCH"
+    $e.target.process.command_line = /\s--mode\s/ nocase
+    $e.target.process.command_line = /\sfast(?:\s|$)/ nocase
+    $e.target.process.command_line = /\s--noprint(?:\s|$)/ nocase
+
+  outcome:
+    $risk_score = 90
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $parent_process = $e.principal.process.file.full_path
+    $target_process = $e.target.process.file.full_path
+    $command_line = $e.target.process.command_line
+
+  condition:
+    $e
+}

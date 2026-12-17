@@ -1,0 +1,36 @@
+rule okta_artex_user_agent {
+  meta:
+    author = "ThreatDefence"
+    description = "Detects Okta System Log events carrying HTTP User-Agents associated with the ARTEX (ScopeWeaver) autonomous agentic attack framework."
+    severity = "High"
+    category = "agentic-frameworks"
+    tactic = "TA0001"
+    technique = "T1078.004"
+    log_source = "OKTA (Okta System Log)"
+    source_repo = "ThreatDefence/agentic-attack-detections"
+    source_file = "frameworks/artex/sigma/cloud/okta/okta_artex_user_agent.yml"
+    source_commit = "e442c326c34e"
+    source_rule_id = "5997ac8a-f037-5db9-84ed-fe52d0b93c28"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.log_type = "OKTA"
+    re.regex(
+      $e.network.http.user_agent,
+      `(?:artex-(?:readonly|pentest|audit|verify|spawn|worker|enrich)/|artex-(?:i21861-canary|canary-|agent|judge-|auth-pentest|authorized-pentest)|mozilla/5\.0 (?:\(artex\)|artex)|artexverify/|artex/1\.0|scopeweaver|spa-api-recon)`
+    ) nocase
+
+  outcome:
+    $risk_score = 80
+    $principal_ips = array_distinct($e.principal.ip)
+    $principal_user = $e.principal.user.userid
+    $event_type = $e.metadata.product_event_type
+    $http_user_agent = $e.network.http.user_agent
+
+  condition:
+    $e
+}

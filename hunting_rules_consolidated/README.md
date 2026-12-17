@@ -59,6 +59,6 @@ All rules are fetched incrementally from the repositories configured in [`source
 | 4 | `sigmahq_threat_hunting` | [SigmaHQ/sigma](https://github.com/SigmaHQ/sigma) | `rules-threat-hunting/**` (`critical` / `high` / `medium`) | Sigma | `delta_only` | [DRL 1.1](https://github.com/SigmaHQ/Detection-Rule-License) — SigmaHQ contributors |
 | 5 | `crowdstrike_cql` | [mguideit/CrowdStrike-CQL-Hunting-Leads](https://github.com/mguideit/CrowdStrike-CQL-Hunting-Leads) | `Leads/**/*.md` (excludes `LEAD_TEMPLATE.md`) | CQL Markdown | `backlog` | MIT — Muhammad Hassoub |
 
-- **Deduplication:** Sigma rules deduplicate across sources by lowercase UUID (`id:`) using the precedence above; all candidate rules are additionally reviewed against Google SecOps Curated Detections and existing custom rules before import (`gap` or `partial` only).
+- **Deduplication:** Sigma rules deduplicate across sources by lowercase UUID (`id:`) using the precedence above; all candidate rules are additionally reviewed against Google SecOps Curated Detections and existing custom rules before import (full `gap` only — rules covered or partially covered by curated detections are skipped).
 - **Extensible:** Additional GitHub repositories or ad-hoc threat report URLs can be registered in [`sources.yaml`](sources.yaml) without modifying the scripts.
 

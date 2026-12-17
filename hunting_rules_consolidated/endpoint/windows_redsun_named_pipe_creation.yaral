@@ -7,7 +7,6 @@ rule windows_redsun_named_pipe_creation {
     tactic = "TA0004, TA0005"
     technique = "T1055, T1685"
     log_source = "WINDOWS_SYSMON (Event ID 17 PipeEvent) / EDR"
-    source_format = "sigma"
     source_repo = "SigmaHQ/sigma"
     source_file = "rules-emerging-threats/2026/Exploits/RedSun/pipe_created_win_exploit_redsun_named_pipe.yml"
     source_commit = "f4a212d3de9f"

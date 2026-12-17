@@ -11,7 +11,6 @@ rule windows_rare_non_browser_quic_udp_443 {
     tactic = "TA0011"
     technique = "T1071.001"
     log_source = "EDR NETWORK_CONNECTION (requires browser/app allowlist or UDM Search)"
-    source_format = "cql_markdown"
     source_repo = "mguideit/CrowdStrike-CQL-Hunting-Leads"
     source_file = "Leads/Command and Control/Rare-Non-Browser-Processes-Using-QUIC-on-UDP-443.md"
     source_commit = "0615f50b0452"

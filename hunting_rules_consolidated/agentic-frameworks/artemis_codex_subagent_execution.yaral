@@ -7,7 +7,6 @@ rule artemis_codex_subagent_execution {
     tactic = "TA0002"
     technique = "T1059"
     log_source = "EDR / OS PROCESS_LAUNCH"
-    source_format = "sigma"
     source_repo = "ThreatDefence/agentic-attack-detections"
     source_file = "frameworks/artemis/sigma/process_creation/proc_creation_artemis_codex_subagent.yml"
     source_commit = "e442c326c34e"

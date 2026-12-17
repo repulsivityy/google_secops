@@ -7,7 +7,6 @@ rule aria_x_web_user_agent {
     tactic = "TA0001, TA0043"
     technique = "T1190, T1595.002"
     log_source = "Web Server / Proxy / Load Balancer HTTP"
-    source_format = "sigma"
     source_repo = "ThreatDefence/agentic-attack-detections"
     source_file = "frameworks/aria-x/sigma/web/web_aria_x_user_agent.yml"
     source_commit = "e442c326c34e"

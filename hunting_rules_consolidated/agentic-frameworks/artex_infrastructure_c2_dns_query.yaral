@@ -1,0 +1,36 @@
+rule artex_infrastructure_c2_dns_query {
+  meta:
+    author = "ThreatDefence"
+    description = "Detects DNS queries resolving reported ARTEX C2 and operator infrastructure domains across endpoint and network DNS telemetry."
+    severity = "High"
+    category = "agentic-frameworks"
+    tactic = "TA0011"
+    technique = "T1071.001"
+    log_source = "DNS / EDR NETWORK_DNS"
+    source_repo = "ThreatDefence/agentic-attack-detections"
+    source_file = "frameworks/artex/sigma/dns_query/dns_query_artex_infrastructure.yml"
+    source_commit = "e442c326c34e"
+    source_rule_id = "7229e832-84df-55f9-b5bc-3d9591d5abbb"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.event_type = "NETWORK_DNS"
+    (
+      any $e.network.dns.questions.name = /^(?:nginxmysql\.com|sqlserver-sqlite\.com|www\.ddduuuppp\.com)\.?$/ nocase or
+      any $e.network.dns.questions.name = /(?:^|\.)artex\.(?:lol|tokena2b\.top|ok7777\.eu\.cc|noog2infra\.site)\.?$/ nocase
+    )
+
+  outcome:
+    $risk_score = 85
+    $principal_hostname = $e.principal.hostname
+    $principal_ips = array_distinct($e.principal.ip)
+    $acting_process = $e.principal.process.file.full_path
+    $queried_domains = array_distinct($e.network.dns.questions.name)
+
+  condition:
+    $e
+}

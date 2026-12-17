@@ -2,25 +2,21 @@
 rule lab_example_rule_name {
   meta:
     author = "GTI GSA"
-    description = "<what the rule detects>"
+    description = "<generic, vendor-neutral description of what the rule detects>"
     severity = "Medium"
     category = "hunt_leads"
     tactic = "TA0002"
     technique = "T1059"
-    log_source = "<e.g., EDR / Sysmon PROCESS_LAUNCH>"
-    source_format = "lab"
-    lab_env = "<generic env, e.g., win11-sysmon15>"
-    test_method = "<e.g., Atomic Red Team / manual PoC>"
-    tested_date = "YYYY-MM-DD"
-    test_result = "true_positive"
-    status = "draft"
+    log_source = "<e.g., Web Server / Proxy / WAF HTTP or EDR PROCESS_LAUNCH>"
     validated = "false"
     coverage_status = "gap"
     related_curated_rules = "none"
 
   events:
+    // Optional: uncomment to scope to a specific log_type
+    // $e.metadata.log_type = "<LOG_TYPE>"
     $e.metadata.event_type = "PROCESS_LAUNCH"
-    // Add predicates here
+    // Add vendor-neutral UDM predicates here
 
   outcome:
     $risk_score = 50

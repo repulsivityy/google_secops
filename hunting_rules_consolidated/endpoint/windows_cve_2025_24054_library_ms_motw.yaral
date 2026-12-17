@@ -7,7 +7,6 @@ rule windows_cve_2025_24054_library_ms_motw {
     tactic = "TA0006"
     technique = "T1187"
     log_source = "EDR / Sysmon FILE_CREATION (ADS / MotwWritten)"
-    source_format = "cql_markdown"
     source_repo = "mguideit/CrowdStrike-CQL-Hunting-Leads"
     source_file = "Leads/Execution/NTLM-Hash-Leak---CVE-2025-24054.md"
     source_commit = "0615f50b0452"

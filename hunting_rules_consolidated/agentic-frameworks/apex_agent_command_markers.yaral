@@ -7,7 +7,6 @@ rule apex_agent_command_markers {
     tactic = "TA0002, TA0043"
     technique = "T1059.004, T1595.002"
     log_source = "EDR / OS PROCESS_LAUNCH"
-    source_format = "sigma"
     source_repo = "ThreatDefence/agentic-attack-detections"
     source_file = "frameworks/apex/sigma/process_creation/proc_creation_apex_agent_commands.yml"
     source_commit = "e442c326c34e"

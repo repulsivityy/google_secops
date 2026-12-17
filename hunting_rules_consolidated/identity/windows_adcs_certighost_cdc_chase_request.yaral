@@ -7,7 +7,6 @@ rule windows_adcs_certighost_cdc_chase_request {
     tactic = "TA0004, TA0006"
     technique = "T1649"
     log_source = "WINEVTLOG Security (ADCS Event 4886)"
-    source_format = "sigma"
     source_repo = "SigmaHQ/sigma"
     source_file = "rules-emerging-threats/2026/Exploits/CVE-2026-54121/win_security_adcs_certighost_cdc_chase_request.yml"
     source_commit = "f4a212d3de9f"

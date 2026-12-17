@@ -13,6 +13,7 @@ import argparse
 import collections
 import datetime as dt
 import fnmatch
+import getpass
 import hashlib
 import json
 import os
@@ -956,12 +957,12 @@ def cmd_reindex(args: argparse.Namespace) -> int:
 
     lines.append("## Active Rules")
     lines.append("")
-    lines.append("| Rule | Category | Severity | Technique | Coverage | Format | Validated | Source |")
-    lines.append("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
+    lines.append("| Rule | Category | Severity | Technique | Coverage | Validated | Source |")
+    lines.append("| :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
     for r in active_rows:
       lines.append(
           f"| [`{r['rule_name']}`]({r['rel']}) | `{r['category']}` | {r['severity']} | "
-          f"{r['technique']} | {r['coverage']} | {r['source_format']} | {r['validated']} | {r['source_repo']} |"
+          f"{r['technique']} | {r['coverage']} | {r['validated']} | {r['source_repo']} |"
       )
     lines.append("")
   else:
@@ -1035,6 +1036,16 @@ def cmd_check_hygiene(args: argparse.Namespace) -> int:
       r"\bur_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b",
       re.IGNORECASE,
   )
+  current_user = ""
+  try:
+    current_user = getpass.getuser().strip()
+  except Exception:
+    current_user = os.environ.get("USER", "").strip()
+  user_author_re = (
+      re.compile(rf'^\s*author\s*=\s*"{re.escape(current_user)}"', re.M | re.I)
+      if current_user and current_user.lower() not in ("root", "runner", "github", "nobody")
+      else None
+  )
 
   scan_roots = [HUNTING_DIR]
   if HUNT_LEADS_DIR.is_dir():
@@ -1056,6 +1067,13 @@ def cmd_check_hygiene(args: argparse.Namespace) -> int:
         errors.append(f"{rel}: contains full SecOps resource path (projects/.../instances/...)")
       if curated_id_re.search(text):
         errors.append(f"{rel}: contains raw curated rule UUID (use displayName instead)")
+
+      if p.suffix == ".yaral" and "_template" not in p.parts:
+        for bad_meta in ("source_format", "lab_env", "test_method", "tested_date", "test_result"):
+          if re.search(rf"^\s*{bad_meta}\s*=", text, re.M):
+            errors.append(f"{rel}: contains disallowed meta field '{bad_meta}'")
+        if user_author_re and user_author_re.search(text):
+          errors.append(f"{rel}: personal author username found (use 'GTI GSA' or upstream author)")
 
       if p.suffix == ".yaral" and "_staging" not in p.parts and "_template" not in p.parts:
         m = RULE_NAME_RE.search(text)

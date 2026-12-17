@@ -16,7 +16,6 @@ rule windows_cve_2026_41089_lsass_netlogon_crash {
     tactic = "TA0040"
     technique = "T1499"
     log_source = "WINEVTLOG Application (Application Error Event 1000)"
-    source_format = "sigma"
     source_repo = "SigmaHQ/sigma"
     source_file = "rules-emerging-threats/2026/Exploits/CVE-2026-41089/win_application_error_exploit_cve_2026_41089_lsass_netlogon_crash.yml"
     source_commit = "f4a212d3de9f"

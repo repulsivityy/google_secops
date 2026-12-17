@@ -7,7 +7,6 @@ rule windows_cve_2026_33829_snipping_tool_uri {
     tactic = "TA0006"
     technique = "T1187"
     log_source = "WINEVTLOG / EDR PROCESS_LAUNCH"
-    source_format = "sigma"
     source_repo = "SigmaHQ/sigma"
     source_file = "rules-emerging-threats/2026/Exploits/CVE-2026-33829/proc_creation_win_exploit_cve_2026_33829.yml"
     source_commit = "f4a212d3de9f"

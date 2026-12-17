@@ -7,7 +7,6 @@ rule ares_linux_impacket_addcomputer_machine_account {
     tactic = "TA0003"
     technique = "T1136.002"
     log_source = "LINUX_SYSMON / AUDITD / EDR PROCESS_LAUNCH"
-    source_format = "sigma"
     source_repo = "ThreatDefence/agentic-attack-detections"
     source_file = "frameworks/ares/sigma/process_creation/proc_creation_lnx_ares_machine_account.yml"
     source_commit = "e442c326c34e"

@@ -7,7 +7,6 @@ rule aws_cognito_signup_artex_artifacts {
     tactic = "TA0003, TA0004"
     technique = "T1078.004, T1136.003"
     log_source = "AWS_CLOUDTRAIL"
-    source_format = "sigma"
     source_repo = "ThreatDefence/agentic-attack-detections"
     source_file = "frameworks/artex/sigma/cloud/aws/aws_cognito_signup_artex_artifacts.yml"
     source_commit = "e442c326c34e"

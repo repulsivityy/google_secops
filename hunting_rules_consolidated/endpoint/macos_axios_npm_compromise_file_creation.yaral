@@ -7,7 +7,6 @@ rule macos_axios_npm_compromise_file_creation {
     tactic = "TA0001, TA0011"
     technique = "T1105, T1195.002"
     log_source = "macOS EDR FILE_CREATION"
-    source_format = "sigma"
     source_repo = "SigmaHQ/sigma"
     source_file = "rules-emerging-threats/2026/Malware/Axios-NPM-Compromise/file_event_macos_axios_npm_compromise_indicators.yml"
     source_commit = "f4a212d3de9f"

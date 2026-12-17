@@ -1,0 +1,53 @@
+rule linux_axios_npm_compromise_process_exec {
+  meta:
+    author = "Swachchhanda Shrawan Poudel (Nextron Systems)"
+    description = "Detects Linux process execution indicators from the March 2026 Axios NPM supply chain compromise, including node/bun launching curl and python3 /tmp/ld.py via nohup or curl contacting sfrclak.com."
+    severity = "High"
+    category = "endpoint"
+    tactic = "TA0001, TA0002, TA0011"
+    technique = "T1059.004, T1059.006, T1105, T1195.002"
+    log_source = "Linux EDR / Sysmon / Auditd PROCESS_LAUNCH"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Malware/Axios-NPM-Compromise/proc_creation_lnx_axios_npm_compromise_indicators.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "0a23a62d-c5b3-468b-a072-25064a9a8c87"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.event_type = "PROCESS_LAUNCH"
+    (
+      (
+        (
+          re.regex($e.principal.process.file.full_path, `/(?:node|bun)$`) or
+          re.regex($e.target.process.parent_process.file.full_path, `/(?:node|bun)$`)
+        ) and
+        $e.target.process.command_line = /curl\s/ and
+        re.regex($e.target.process.command_line, `/tmp/ld\.py`) and
+        $e.target.process.command_line = /python3\s/ and
+        $e.target.process.command_line = /nohup\s/ and
+        $e.target.process.command_line = /6202033/
+      ) or
+      (
+        re.regex($e.target.process.file.full_path, `/curl$`) and
+        re.regex($e.target.process.command_line, `http://sfrclak\.com`) nocase
+      )
+    )
+
+  outcome:
+    $risk_score = 85
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $parent_process = strings.coalesce(
+      $e.principal.process.file.full_path,
+      $e.target.process.parent_process.file.full_path
+    )
+    $target_process = $e.target.process.file.full_path
+    $command_line = $e.target.process.command_line
+
+  condition:
+    $e
+}

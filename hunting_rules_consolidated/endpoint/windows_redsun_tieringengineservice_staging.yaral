@@ -7,7 +7,6 @@ rule windows_redsun_tieringengineservice_staging {
     tactic = "TA0005"
     technique = "T1036.005"
     log_source = "EDR / Sysmon FILE_CREATION"
-    source_format = "sigma"
     source_repo = "SigmaHQ/sigma"
     source_file = "rules-emerging-threats/2026/Exploits/RedSun/file_event_win_exploit_redsun_indicators.yml"
     source_commit = "f4a212d3de9f"

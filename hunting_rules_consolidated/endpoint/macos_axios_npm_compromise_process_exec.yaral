@@ -1,0 +1,50 @@
+rule macos_axios_npm_compromise_process_exec {
+  meta:
+    author = "Swachchhanda Shrawan Poudel (Nextron Systems)"
+    description = "Detects macOS process execution indicators from the March 2026 Axios NPM supply chain compromise, including osascript execution of /tmp/6202033, curl writing com.apple.act.mond, or cleanup of /tmp/6202033."
+    severity = "High"
+    category = "endpoint"
+    tactic = "TA0001, TA0002, TA0011"
+    technique = "T1059.002, T1059.004, T1105, T1195.002"
+    log_source = "macOS EDR PROCESS_LAUNCH"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Malware/Axios-NPM-Compromise/proc_creation_macos_axios_npm_compromise_indicators.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "a09ee860-31b3-4586-8a68-0ebd74ce0e5f"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.event_type = "PROCESS_LAUNCH"
+    (
+      (
+        $e.target.process.command_line = /nohup\s/ and
+        $e.target.process.command_line = /osascript\s/ and
+        re.regex($e.target.process.command_line, `/tmp/6202033`)
+      ) or
+      (
+        $e.target.process.command_line = /curl\s/ and
+        re.regex($e.target.process.command_line, `packages\.npm\.org/product`) nocase and
+        re.regex($e.target.process.command_line, `/Library/Caches/com\.apple\.act\.mond`)
+      ) or
+      (
+        $e.target.process.command_line = /rm\s/ and
+        $e.target.process.command_line = /-rf\s/ and
+        re.regex($e.target.process.command_line, `/tmp/6202033`)
+      )
+    )
+
+  outcome:
+    $risk_score = 85
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $parent_process = $e.principal.process.file.full_path
+    $target_process = $e.target.process.file.full_path
+    $command_line = $e.target.process.command_line
+
+  condition:
+    $e
+}

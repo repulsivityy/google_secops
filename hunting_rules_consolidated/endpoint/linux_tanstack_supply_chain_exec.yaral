@@ -1,0 +1,45 @@
+rule linux_tanstack_supply_chain_exec {
+  meta:
+    author = "Leonardo Gasparini"
+    description = "Detects Linux process execution indicators associated with the TanStack supply-chain compromise (bun executing tanstack_runner.js or python3 running /tmp/transformers.pyz)."
+    severity = "High"
+    category = "endpoint"
+    tactic = "TA0002"
+    technique = "T1059.006, T1059.007, T1204.002"
+    log_source = "Linux EDR / Sysmon / Auditd PROCESS_LAUNCH"
+    source_repo = "SigmaHQ/sigma"
+    source_file = "rules-emerging-threats/2026/Malware/TanStack-Supply-Chain/proc_creation_lnx_malware_tanstack_supply_chain.yml"
+    source_commit = "f4a212d3de9f"
+    source_rule_id = "3c6f5e4a-8d0b-6abc-d9e2-4f7a6b8c9d0e"
+    license = "DRL-1.1"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.event_type = "PROCESS_LAUNCH"
+    (
+      (
+        re.regex($e.target.process.file.full_path, `/bun$`) and
+        $e.target.process.command_line = /\bbun\b/ and
+        $e.target.process.command_line = /\brun\b/ and
+        $e.target.process.command_line = /tanstack_runner\.js/
+      ) or
+      (
+        re.regex($e.target.process.file.full_path, `/python3`) and
+        re.regex($e.target.process.command_line, `/tmp/transformers\.pyz`)
+      )
+    )
+
+  outcome:
+    $risk_score = 85
+    $principal_hostname = $e.principal.hostname
+    $principal_user = $e.principal.user.userid
+    $parent_process = $e.principal.process.file.full_path
+    $target_process = $e.target.process.file.full_path
+    $command_line = $e.target.process.command_line
+
+  condition:
+    $e
+}

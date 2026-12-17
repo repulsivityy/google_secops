@@ -7,7 +7,6 @@ rule apex_web_user_agents {
     tactic = "TA0043"
     technique = "T1595.002"
     log_source = "Web Server / Proxy / Load Balancer HTTP"
-    source_format = "sigma"
     source_repo = "ThreatDefence/agentic-attack-detections"
     source_file = "frameworks/apex/sigma/web/web_apex_user_agents.yml"
     source_commit = "e442c326c34e"

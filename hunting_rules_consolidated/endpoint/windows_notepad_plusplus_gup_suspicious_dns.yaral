@@ -7,7 +7,6 @@ rule windows_notepad_plusplus_gup_suspicious_dns {
     tactic = "TA0011"
     technique = "T1071.004, T1195.002"
     log_source = "EDR / WINDOWS_SYSMON (Event ID 22) NETWORK_DNS"
-    source_format = "cql_markdown"
     source_repo = "mguideit/CrowdStrike-CQL-Hunting-Leads"
     source_file = "Leads/Command and Control/Suspicious-Notepad++-Updater-DNS-Request.md"
     source_commit = "0615f50b0452"

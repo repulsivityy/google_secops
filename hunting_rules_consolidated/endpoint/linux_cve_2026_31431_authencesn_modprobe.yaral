@@ -7,7 +7,6 @@ rule linux_cve_2026_31431_authencesn_modprobe {
     tactic = "TA0003, TA0004"
     technique = "T1068, T1547.006"
     log_source = "LINUX_AUDITD / LINUX_SYSMON / EDR PROCESS_LAUNCH"
-    source_format = "sigma"
     source_repo = "SigmaHQ/sigma"
     source_file = "rules-emerging-threats/2026/Exploits/CVE-2026-31431/proc_creation_lnx_exploit_cve_2026_31431_copyfail.yml"
     source_commit = "f4a212d3de9f"

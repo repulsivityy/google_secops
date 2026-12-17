@@ -7,7 +7,6 @@ rule network_axios_npm_compromise_c2_dns_query {
     tactic = "TA0011"
     technique = "T1071.001, T1568"
     log_source = "DNS / Sysmon / EDR NETWORK_DNS"
-    source_format = "sigma"
     source_repo = "SigmaHQ/sigma"
     source_file = "rules-emerging-threats/2026/Malware/Axios-NPM-Compromise/net_dns_axios_npm_compromise_indicator.yml"
     source_commit = "f4a212d3de9f"

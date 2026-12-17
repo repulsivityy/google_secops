@@ -1,0 +1,33 @@
+rule artex_toolkit_payload_hosts_dns_query {
+  meta:
+    author = "ThreatDefence"
+    description = "Detects DNS queries resolving payload staging domains observed in ARTEX operator toolkits across endpoint and network DNS telemetry."
+    severity = "High"
+    category = "agentic-frameworks"
+    tactic = "TA0011"
+    technique = "T1105"
+    log_source = "DNS / EDR NETWORK_DNS"
+    source_repo = "ThreatDefence/agentic-attack-detections"
+    source_file = "frameworks/artex/sigma/dns_query/dns_query_artex_toolkit_payload_hosts.yml"
+    source_commit = "e442c326c34e"
+    source_rule_id = "bfe42b74-3709-50d9-ab8c-33f20bd53185"
+    license = "MIT"
+    last_synced = "2026-12-17"
+    validated = "true"
+    coverage_status = "gap"
+    related_curated_rules = "none"
+
+  events:
+    $e.metadata.event_type = "NETWORK_DNS"
+    any $e.network.dns.questions.name = /(?:^|\.)(?:vietnam852\.com|zhzy999\.net|jiancai008\.com)\.?$/ nocase
+
+  outcome:
+    $risk_score = 80
+    $principal_hostname = $e.principal.hostname
+    $principal_ips = array_distinct($e.principal.ip)
+    $acting_process = $e.principal.process.file.full_path
+    $queried_domains = array_distinct($e.network.dns.questions.name)
+
+  condition:
+    $e
+}
